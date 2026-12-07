@@ -34,7 +34,7 @@
       overflow-x: hidden;
     }
 
-    /* Centered Navigation Bar (Matches Home Page) */
+    /* Centered Navigation Bar */
     header {
       background-color: rgba(11, 11, 14, 0.95);
       backdrop-filter: blur(12px);
@@ -109,20 +109,6 @@
       overflow: hidden;
     }
 
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold-accent);
-      background: rgba(255, 107, 0, 0.12);
-      border: 1px solid var(--border-orange);
-      padding: 0.35rem 0.95rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
-    }
-
     .hero-title {
       font-family: 'Cinzel', serif;
       font-size: clamp(1.75rem, 3.4vw, 2.65rem);
@@ -168,7 +154,7 @@
       font-weight: 800;
     }
 
-    /* 3D Rotating Cube / Octahedron Stage */
+    /* 3D Rotating Cube Stage */
     .stage-3d {
       width: 190px;
       height: 190px;
@@ -312,7 +298,6 @@
       box-shadow: 0 26px 55px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 107, 0, 0.18);
     }
 
-    /* Blank Image Upload Frame inside 3D Card */
     .service-img-slot {
       width: 100%;
       height: 195px;
@@ -358,13 +343,6 @@
       border-radius: 999px;
     }
 
-    .pillar-num {
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: rgba(245, 158, 11, 0.65);
-    }
-
     .service-title {
       font-family: 'Cinzel', serif;
       font-size: 1.32rem;
@@ -404,7 +382,7 @@
       font-weight: 600;
     }
 
-    /* 3. Interactive 3D Channel Flip Matrix (Conventional vs Unconventional) */
+    /* 3. Interactive 3D Channel Flip Matrix */
     .channel-3d-section {
       background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-surface) 100%);
       border: 1px solid var(--border-orange);
@@ -493,6 +471,203 @@
       line-height: 1.6;
     }
 
+    /* 4. Book a Consultancy Form Section */
+    .booking-section {
+      background: linear-gradient(160deg, #18181f 0%, #0f0f13 100%);
+      border: 1px solid var(--border-orange);
+      border-radius: 22px;
+      padding: 2.75rem;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.78);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange-bright), var(--gold-accent));
+    }
+
+    .booking-intro {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .booking-intro strong {
+      color: var(--orange-glow);
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.35rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--orange-glow);
+      letter-spacing: 0.02em;
+    }
+
+    .form-group label span {
+      color: var(--orange-bright);
+    }
+
+    .form-control {
+      background-color: #0b0b0e;
+      border: 1px solid rgba(255, 107, 0, 0.32);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: #ffffff;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--orange-bright);
+      box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.18);
+    }
+
+    .form-control::placeholder {
+      color: #6b6b78;
+    }
+
+    textarea.form-control {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .mode-selector {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+
+    .mode-option {
+      position: relative;
+    }
+
+    .mode-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .mode-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.75rem 0.65rem;
+      border-radius: 12px;
+      background-color: #0b0b0e;
+      border: 1px solid rgba(255, 107, 0, 0.32);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .mode-option input:checked + .mode-label {
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.22), rgba(245, 158, 11, 0.12));
+      border-color: var(--orange-bright);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(255, 107, 0, 0.22);
+    }
+
+    .submit-row {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .submit-btn {
+      background: linear-gradient(135deg, var(--orange-bright), #e65100);
+      color: #ffffff;
+      border: 1px solid rgba(255, 133, 36, 0.5);
+      border-radius: 999px;
+      padding: 0.95rem 2.2rem;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(255, 107, 0, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 107, 0, 0.52);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .instant-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .instant-note strong {
+      color: var(--gold-accent);
+    }
+
+    /* Status Alert Banner */
+    .form-status-box {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1.25rem 1.4rem;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .form-status-box.success {
+      display: block;
+      background: rgba(255, 107, 0, 0.12);
+      border: 1px solid var(--orange-bright);
+      color: #ffffff;
+    }
+
+    .form-status-box.error {
+      display: block;
+      background: rgba(220, 38, 38, 0.14);
+      border: 1px solid #ef4444;
+      color: #fecaca;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
     /* Responsive Breakpoints */
     @media (max-width: 900px) {
       .services-hero {
@@ -520,7 +695,7 @@
       }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       header {
         padding: 0.95rem 4%;
       }
@@ -539,11 +714,14 @@
         align-items: flex-start;
       }
 
-      .channel-3d-section {
+      .channel-3d-section,
+      .booking-section {
         padding: 1.65rem 1.25rem;
       }
 
-      .channel-panel {
+      .channel-panel,
+      .booking-form,
+      .mode-selector {
         grid-template-columns: 1fr;
       }
     }
@@ -554,9 +732,9 @@
   <!-- Centered Navigation Bar -->
   <header>
     <ul class="nav-links">
-      <li><a href="home.html">Home</a></li>
+      <li><a href="index.html">Home</a></li>
       <li><a href="services.html" class="active">Services</a></li>
-      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="achievements.html">Experiences</a></li>
       <li><a href="contact.html">Contact Us</a></li>
     </ul>
   </header>
@@ -575,7 +753,7 @@
           <li>Access to Rare Disease Therapy</li>
           <li>&ldquo;CARES&rdquo; Account Management</li>
           <li>Sales Team Management &amp; Training</li>
-          <li>Patient Advocacy & Stakeholder Liaison</li>
+          <li>Patient Advocacy &amp; Stakeholder Liaison</li>
         </ul>
         <p class="hero-subtitle">
           Supported by end-to-end institutional market access execution across India.
@@ -733,10 +911,105 @@
       </div>
     </section>
 
+    <!-- 4. Book a Consultancy Interactive Form (Direct Email Dispatch to varunadhikari005634@gmail.com) -->
+    <section class="booking-section" id="bookConsultancy">
+      <div class="section-header-wrap">
+        <h2 class="section-heading">BOOK A CONSULTANCY</h2>
+        <span class="section-badge">Schedule Advisory Session</span>
+      </div>
+
+      <p class="booking-intro">
+        Schedule a formal advisory session directly with <strong>Shaalig Consultants</strong>. Fill in your details below and your consultation request will be sent directly to our advisory desk.
+      </p>
+
+      <form class="booking-form" id="consultancyForm">
+        <input type="hidden" name="_subject" value="New Consultancy Booking - Shaalig Consultants" />
+        <input type="hidden" name="_template" value="table" />
+
+        <!-- Full Name & Designation -->
+        <div class="form-group">
+          <label for="fullName">Full Name &amp; Designation <span>*</span></label>
+          <input type="text" id="fullName" name="Full Name & Designation" class="form-control" placeholder="e.g., Dr. Anil Sharma, VP Market Access" required />
+        </div>
+
+        <!-- Organization / Institution -->
+        <div class="form-group">
+          <label for="organization">Organization / Institution <span>*</span></label>
+          <input type="text" id="organization" name="Organization / Institution" class="form-control" placeholder="Pharma Company, Hospital / CoE, PAG, or Individual" required />
+        </div>
+
+        <!-- Phone / WhatsApp -->
+        <div class="form-group">
+          <label for="phone">Phone / WhatsApp Number (+91) <span>*</span></label>
+          <input type="tel" id="phone" name="Phone / WhatsApp" class="form-control" placeholder="+91 98XXXXXXXX" required />
+        </div>
+
+        <!-- Official Email -->
+        <div class="form-group">
+          <label for="email">Official Email Address <span>*</span></label>
+          <input type="email" id="email" name="Email" class="form-control" placeholder="name@organization.com" required />
+        </div>
+
+        <!-- Consultation Area -->
+        <div class="form-group full-width">
+          <label for="consultArea">Consultation Area <span>*</span></label>
+          <select id="consultArea" name="Consultation Area" class="form-control" required>
+            <option value="" disabled selected>Select Advisory Practice Area...</option>
+            <option value="Rare Disease Therapy Access">Rare Disease Therapy Access</option>
+            <option value="CARES Institutional Account Management">CARES Institutional Account Management</option>
+            <option value="Rate Contracts & Govt. Tenders (Army/ESIC/CGHS/CAPF)">Rate Contracts &amp; Govt. Tenders (Army/ESIC/CGHS/CAPF)</option>
+            <option value="Sales Team Training & Field Strategy">Sales Team Training &amp; Field Strategy</option>
+            <option value="NPRD/CoE Advisory">NPRD/CoE Advisory</option>
+            <option value="Patient Advocacy & Stakeholder Liaison">Patient Advocacy &amp; Stakeholder Liaison</option>
+          </select>
+        </div>
+
+        <!-- Preferred Mode -->
+        <div class="form-group">
+          <label>Preferred Consultation Mode <span>*</span></label>
+          <div class="mode-selector">
+            <label class="mode-option">
+              <input type="radio" name="Preferred Mode" value="In-Person (New Delhi)" checked />
+              <span class="mode-label">In-Person (New Delhi)</span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="Preferred Mode" value="Video Call" />
+              <span class="mode-label">Video Call</span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="Preferred Mode" value="Phone Call" />
+              <span class="mode-label">Phone Call</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Preferred Date & Time Slot -->
+        <div class="form-group">
+          <label for="dateTime">Preferred Date &amp; Time Slot <span>*</span></label>
+          <input type="datetime-local" id="dateTime" name="Preferred Date & Time" class="form-control" required />
+        </div>
+
+        <!-- Brief Objective / Case Summary -->
+        <div class="form-group full-width">
+          <label for="objective">Brief Objective / Case Summary <span>*</span></label>
+          <textarea id="objective" name="Brief Objective / Case Summary" class="form-control" placeholder="Provide notes on therapy area, geography, institutional target, or advisory requirements..." required></textarea>
+        </div>
+
+        <!-- Submit Row -->
+        <div class="submit-row">
+          <button type="submit" id="submitBtn" class="submit-btn">BOOK A CONSULTANCY &rarr;</button>
+          <span class="instant-note">Direct Dispatch to <strong>Shaalig Consultants Advisory Desk</strong></span>
+        </div>
+      </form>
+
+      <!-- Live Email Delivery Status Box -->
+      <div class="form-status-box" id="formStatus"></div>
+    </section>
+
   </main>
 
   <script>
-    // 3D Tilt & Dynamic Glow Physics for Service Cards
+    // 1. 3D Tilt & Dynamic Glow Physics for Service Cards
     const cards = document.querySelectorAll('.tilt-card');
 
     cards.forEach(card => {
@@ -761,7 +1034,7 @@
       });
     });
 
-    // 3D Flip Channel Switcher
+    // 2. 3D Flip Channel Switcher
     function switchChannel(type, btn) {
       document.querySelectorAll('.channel-tab').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('.channel-panel').forEach(p => p.classList.remove('active'));
@@ -769,6 +1042,47 @@
       btn.classList.add('active');
       document.getElementById(`panel-${type}`).classList.add('active');
     }
+
+    // 3. Direct Background Email Submission to varunadhikari005634@gmail.com
+    const form = document.getElementById('consultancyForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusBox = document.getElementById('formStatus');
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'SENDING REQUEST...';
+      statusBox.className = 'form-status-box';
+      statusBox.style.display = 'none';
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/varunadhikari005634@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Accept': 'application/json'
+          },
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          statusBox.innerHTML = '<strong>Booking Request Sent!</strong> Thank you for reaching out to Shaalig Consultants. Your consultation details have been delivered to our advisory team.';
+          statusBox.classList.add('success');
+          form.reset();
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch (err) {
+        statusBox.innerHTML = '<strong>Unable to send automatically.</strong> Please check your internet connection or try again in a moment.';
+        statusBox.classList.add('error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'BOOK A CONSULTANCY &rarr;';
+      }
+    });
   </script>
 
 </body>
