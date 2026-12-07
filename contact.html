@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Shaalig Consultants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-black: #08080a;
+      --bg-surface: #111114;
+      --bg-card: #16161b;
+      --orange-bright: #ff6b00;
+      --orange-glow: #ff8524;
+      --gold-accent: #f59e0b;
+      --text-primary: #f5f5f7;
+      --text-muted: #c2c2cc;
+      --border-orange: rgba(255, 107, 0, 0.28);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-black);
+      color: var(--text-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Centered Navigation Bar (Matches Home, Services & Achievements Pages) */
+    header {
+      background-color: rgba(11, 11, 14, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-orange);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1.1rem 5%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      padding-bottom: 0.35rem;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--orange-bright);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--orange-bright), var(--gold-accent));
+      border-radius: 2px;
+      box-shadow: 0 0 10px rgba(255, 107, 0, 0.6);
+    }
+
+    /* Main Content Wrapper */
+    .main-wrapper {
+      max-width: 1180px;
+      width: 100%;
+      margin: auto;
+      padding: 3rem 5% 4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.6rem;
+    }
+
+    /* 1. Top Centered CONTACT US Box */
+    .contact-banner-card {
+      width: 100%;
+      max-width: 880px;
+      background: radial-gradient(circle at top, #1d140e 0%, var(--bg-surface) 75%);
+      border: 1px solid var(--border-orange);
+      border-radius: 22px;
+      padding: 3.1rem 2.5rem;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72), 0 0 35px rgba(255, 107, 0, 0.06);
+    }
+
+    .banner-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.85rem, 3.5vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--orange-bright);
+      text-shadow: 0 0 22px rgba(255, 107, 0, 0.35);
+      margin-bottom: 1.05rem;
+    }
+
+    .banner-desc {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--text-primary);
+      font-size: 1.02rem;
+      line-height: 1.82;
+      font-weight: 400;
+    }
+
+    /* 2. Five Contact Cards Row */
+    .contact-cards-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.25rem;
+    }
+
+    .contact-item-card {
+      background: linear-gradient(165deg, #18181d 0%, #111115 100%);
+      border: 1px solid var(--border-orange);
+      border-radius: 20px;
+      padding: 2.2rem 1.15rem 2rem;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.68);
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .contact-item-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--orange-bright);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.85), 0 0 26px rgba(255, 107, 0, 0.22);
+    }
+
+    /* Icon Image Slot */
+    .icon-upload-slot {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background-color: #0d0d10;
+      border: 1.5px solid rgba(255, 107, 0, 0.45);
+      box-shadow: 0 0 24px rgba(255, 107, 0, 0.16);
+      margin-bottom: 1.35rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .contact-item-card:hover .icon-upload-slot {
+      border-color: var(--orange-bright);
+      box-shadow: 0 0 28px rgba(255, 107, 0, 0.32);
+    }
+
+    .icon-upload-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange-bright);
+      margin-bottom: 0.55rem;
+    }
+
+    .card-detail {
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    /* Subtle Corporate Registration Line at Bottom */
+    .corporate-strip {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      letter-spacing: 0.03em;
+      margin-top: 0.5rem;
+    }
+
+    .corporate-strip strong {
+      color: var(--orange-glow);
+    }
+
+    /* Tablet & Mobile Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .contact-cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      header {
+        padding: 0.95rem 4%;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 1.25rem;
+      }
+
+      .nav-links a {
+        font-size: 0.9rem;
+      }
+
+      .main-wrapper {
+        padding: 2rem 4% 3rem;
+        gap: 1.85rem;
+      }
+
+      .contact-banner-card {
+        padding: 2.2rem 1.35rem;
+      }
+
+      .banner-desc {
+        font-size: 0.94rem;
+      }
+
+      .contact-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      .contact-item-card:last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .contact-cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-item-card:last-child {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Centered Navigation Bar (Consistent Across All Pages) -->
+  <header>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="contact.html" class="active">Contact Us</a></li>
+    </ul>
+  </header>
+
+  <!-- Main Contact Content -->
+  <main class="main-wrapper">
+
+    <!-- 1. Centered CONTACT US Intro Box -->
+    <section class="contact-banner-card">
+      <h1 class="banner-title">CONTACT US</h1>
+      <p class="banner-desc">
+        Connect with Shaalig Consultants for Rare Disease Market Access, &ldquo;CARES&rdquo; Institutional Account Management, government rate contracts, sales team training, and strategic pharmaceutical advisory inquiries across India.
+      </p>
+    </section>
+
+    <!-- 2. Five Contact Cards -->
+    <section class="contact-cards-grid">
+
+      <!-- Card 1: EMAIL -->
+      <a href="mailto:sanjeevbhatnagar@yahoo.co.in" class="contact-item-card">
+        <div class="icon-upload-slot">
+          <img src="images/contact/mail.webp" alt="Email Icon" />
+        </div>
+        <h2 class="card-heading">EMAIL</h2>
+      </a>
+
+      <!-- Card 2: PHONE -->
+      <a href="tel:+919958806973" class="contact-item-card">
+        <div class="icon-upload-slot">
+          <img src="images/contact/phone.webp" alt="Phone Icon" />
+        </div>
+        <h2 class="card-heading">PHONE</h2>
+      </a>
+
+      <!-- Card 3: WHATSAPP -->
+      <a href="https://wa.me/919958806973" target="_blank" rel="noopener" class="contact-item-card">
+        <div class="icon-upload-slot">
+          <img src="images/contact/whatsapp.webp" alt="WhatsApp Icon" />
+        </div>
+        <h2 class="card-heading">WHATSAPP</h2>
+      </a>
+
+      <!-- Card 4: INSTAGRAM -->
+      <a href="https://www.instagram.com/shaaligconsultants" target="_blank" rel="noopener" class="contact-item-card">
+        <div class="icon-upload-slot">
+          <img src="images/contact/instagram.webp" alt="Instagram Icon" />
+        </div>
+        <h2 class="card-heading">INSTAGRAM</h2>
+      </a>
+
+      <!-- Card 5: VISIT OFFICE -->
+      <a href="https://www.google.com/maps/search/?api=1&query=Shaalig+Consultants,+B-53,+Vishrantika,+Plot+No.+5A,+Sector-3,+Dwarka,+New+Delhi-110078,+INDIA" target="_blank" rel="noopener" class="contact-item-card">
+        <div class="icon-upload-slot">
+          <img src="images/contact/map.webp" alt="Location Map Icon" />
+        </div>
+        <h2 class="card-heading">VISIT OFFICE</h2>
+      </a>
+
+    </section>
+
+    <!-- Corporate GSTIN Footer Note -->
+    <p class="corporate-strip">
+      Shaalig Consultants &bull; GSTIN: <strong>07ADGPB9221K1ZM</strong>
+    </p>
+
+  </main>
+
+</body>
+</html>

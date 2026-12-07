@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achievements | Shaalig Consultants — Founder Profile &amp; Track Record</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-black: #08080a;
+      --bg-surface: #111114;
+      --bg-card: #16161b;
+      --orange-bright: #ff6b00;
+      --orange-glow: #ff8524;
+      --gold-accent: #f59e0b;
+      --text-primary: #f5f5f7;
+      --text-muted: #b8b8c2;
+      --border-orange: rgba(255, 107, 0, 0.28);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-black);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* Centered Navigation Bar (Consistent Across All Pages) */
+    header {
+      background-color: rgba(11, 11, 14, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-orange);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1.1rem 5%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      padding-bottom: 0.35rem;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--orange-bright);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--orange-bright), var(--gold-accent));
+      border-radius: 2px;
+      box-shadow: 0 0 10px rgba(255, 107, 0, 0.6);
+    }
+
+    /* Main Container */
+    .main-wrapper {
+      max-width: 1160px;
+      margin: 2.2rem auto 4.5rem;
+      padding: 0 5%;
+      display: flex;
+      flex-direction: column;
+      gap: 3.2rem;
+    }
+
+    /* 1. Founder Profile Hero with Portrait Upload Frame & 3D Crest */
+    .founder-hero {
+      background: radial-gradient(circle at 82% 25%, #26160a 0%, var(--bg-surface) 72%);
+      border: 1px solid var(--border-orange);
+      border-radius: 22px;
+      padding: 2.85rem 2.6rem;
+      display: grid;
+      grid-template-columns: 230px 1.4fr 180px;
+      align-items: center;
+      gap: 2.2rem;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.78);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Blank Founder Portrait Upload Slot */
+    .founder-photo-slot {
+      width: 220px;
+      height: 255px;
+      border-radius: 18px;
+      background-color: #0b0b0e;
+      border: 2px dashed rgba(255, 107, 0, 0.48);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 24px rgba(255, 107, 0, 0.14);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .founder-photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .founder-photo-slot img[src=""],
+    .founder-photo-slot img:not([src]) {
+      opacity: 0;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      background: rgba(255, 107, 0, 0.12);
+      border: 1px solid var(--border-orange);
+      padding: 0.34rem 0.92rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .founder-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--orange-bright);
+      line-height: 1.2;
+      margin-bottom: 0.45rem;
+      text-shadow: 0 2px 18px rgba(255, 107, 0, 0.25);
+    }
+
+    .founder-creds {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--gold-accent);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.95rem;
+    }
+
+    .founder-bio {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.8;
+    }
+
+    .founder-bio strong {
+      color: #ffffff;
+    }
+
+    /* 3D Rotating Crest Prism */
+    .prism-stage {
+      width: 165px;
+      height: 165px;
+      margin: 0 auto;
+      perspective: 750px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .prism-3d {
+      width: 104px;
+      height: 104px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spinPrism 13s linear infinite;
+    }
+
+    .prism-stage:hover .prism-3d {
+      animation-play-state: paused;
+    }
+
+    @keyframes spinPrism {
+      0%   { transform: rotateX(18deg) rotateY(0deg); }
+      100% { transform: rotateX(18deg) rotateY(360deg); }
+    }
+
+    .prism-face {
+      position: absolute;
+      width: 104px;
+      height: 104px;
+      border: 1.5px solid var(--orange-bright);
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.2), rgba(245, 158, 11, 0.07));
+      box-shadow: inset 0 0 18px rgba(255, 107, 0, 0.24);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.4rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .prism-face span {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--orange-glow);
+    }
+
+    .prism-face small {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .p-front  { transform: rotateY(0deg) translateZ(52px); }
+    .p-back   { transform: rotateY(180deg) translateZ(52px); }
+    .p-right  { transform: rotateY(90deg) translateZ(52px); }
+    .p-left   { transform: rotateY(-90deg) translateZ(52px); }
+    .p-top    { transform: rotateX(90deg) translateZ(52px); }
+    .p-bottom { transform: rotateX(-90deg) translateZ(52px); }
+
+    /* 2. Live Animated KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.35rem;
+    }
+
+    .kpi-card {
+      background: linear-gradient(155deg, #18181e 0%, #101014 100%);
+      border: 1px solid var(--border-orange);
+      border-radius: 18px;
+      padding: 1.65rem 1.35rem;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--orange-bright);
+    }
+
+    .kpi-number {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--orange-bright);
+      text-shadow: 0 2px 16px rgba(255, 107, 0, 0.28);
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+    }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Section Header Bar */
+    .section-header-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-orange);
+      margin-bottom: 1.85rem;
+    }
+
+    .section-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      color: var(--orange-bright);
+    }
+
+    .section-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      background: rgba(255, 107, 0, 0.1);
+      border: 1px solid var(--border-orange);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    /* 3. 3D Executive Career Progression Timeline */
+    .timeline-container {
+      position: relative;
+      padding-left: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      perspective: 1400px;
+    }
+
+    .timeline-container::before {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2.5px;
+      background: linear-gradient(180deg, var(--orange-bright), var(--gold-accent), rgba(255, 107, 0, 0.2));
+      box-shadow: 0 0 12px rgba(255, 107, 0, 0.45);
+    }
+
+    .timeline-card-3d {
+      background: linear-gradient(155deg, #18181e 0%, #0f0f13 100%);
+      border: 1px solid var(--border-orange);
+      border-radius: 20px;
+      padding: 1.85rem 2rem;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .timeline-card-3d::before {
+      content: '';
+      position: absolute;
+      left: -2.2rem;
+      top: 2rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background-color: var(--orange-bright);
+      border: 3px solid var(--bg-black);
+      box-shadow: 0 0 16px var(--orange-bright);
+    }
+
+    .timeline-card-3d::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: radial-gradient(
+        480px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 107, 0, 0.13),
+        transparent 65%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .timeline-card-3d:hover::after {
+      opacity: 1;
+    }
+
+    .timeline-card-3d:hover {
+      border-color: var(--orange-bright);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85), 0 0 28px rgba(255, 107, 0, 0.16);
+    }
+
+    .tl-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      transform: translateZ(24px);
+    }
+
+    .tl-tenure {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--orange-bright), #d95300);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    .tl-org {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold-accent);
+    }
+
+    .tl-role {
+      font-family: 'Cinzel', serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--orange-glow);
+      margin-bottom: 0.65rem;
+      transform: translateZ(30px);
+    }
+
+    .tl-impact {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.78;
+      transform: translateZ(20px);
+    }
+
+    .tl-impact strong {
+      color: #ffffff;
+    }
+
+    /* 4. Honours, Trophies & Recognition (6 3D Cards with Blank Image Slots) */
+    .honours-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.85rem;
+      perspective: 1400px;
+    }
+
+    .honour-card-3d {
+      background: linear-gradient(155deg, #18181e 0%, #0f0f13 100%);
+      border: 1px solid var(--border-orange);
+      border-radius: 22px;
+      padding: 1.75rem;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .honour-card-3d::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: radial-gradient(
+        450px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 107, 0, 0.14),
+        transparent 65%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .honour-card-3d:hover::before {
+      opacity: 1;
+    }
+
+    .honour-card-3d:hover {
+      border-color: var(--orange-bright);
+      box-shadow: 0 26px 55px rgba(0, 0, 0, 0.85), 0 0 28px rgba(255, 107, 0, 0.18);
+    }
+
+    /* Blank Image Upload Slot inside Honour Card */
+    .honour-img-slot {
+      width: 100%;
+      height: 220px;
+      border-radius: 14px;
+      background-color: #0b0b0e;
+      border: 1.5px dashed rgba(255, 107, 0, 0.38);
+      overflow: hidden;
+      position: relative;
+      transform: translateZ(22px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .honour-img-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .honour-img-slot img[src=""],
+    .honour-img-slot img:not([src]) {
+      opacity: 0;
+    }
+
+    .honour-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transform: translateZ(26px);
+    }
+
+    .honour-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange-bright);
+      background: rgba(255, 107, 0, 0.12);
+      border: 1px solid rgba(255, 107, 0, 0.35);
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+    }
+
+    .honour-num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: rgba(245, 158, 11, 0.65);
+    }
+
+    .honour-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--orange-glow);
+      line-height: 1.38;
+      transform: translateZ(32px);
+    }
+
+    .honour-desc {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.75;
+      transform: translateZ(22px);
+    }
+
+    .honour-desc strong {
+      color: #ffffff;
+    }
+
+    /* Mobile & Tablet Responsive Design */
+    @media (max-width: 960px) {
+      .founder-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 2.2rem 1.5rem;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .honours-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 0.95rem 4%;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        gap: 1.25rem;
+      }
+
+      .nav-links a {
+        font-size: 0.9rem;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .timeline-container {
+        padding-left: 1.65rem;
+      }
+
+      .timeline-card-3d {
+        padding: 1.45rem 1.3rem;
+      }
+
+      .timeline-card-3d::before {
+        left: -1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Centered Navigation Bar -->
+  <header>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="achievements.html" class="active">Achievements</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </header>
+
+  <!-- Main Achievements Content -->
+  <main class="main-wrapper">
+
+    <!-- 1. Founder Profile Hero with Blank Portrait Slot & 3D Crest -->
+    <section class="founder-hero">
+      <!-- Blank Image Slot 1: Founder Portrait -->
+      <div class="founder-photo-slot">
+        <img src="founder-profile.webp" alt="" onerror="this.style.display='none'" />
+      </div>
+
+      <div>
+        <h1 class="founder-name">SANJEEV K. BHATNAGAR</h1>
+        <p class="founder-creds">&bull;Founder &amp; Principal Consultant <br> &bull; B.Sc. Medical <br>&bull;PG Diploma in Marketing &amp; <br>&bull;Sales Management</p>
+        <p class="founder-bio">
+          Establishing institutional credibility through <strong>41+ years</strong> of progressive career milestones, national healthcare policy contributions, field innovations, and corporate honours across India&rsquo;s pharmaceutical, diagnostics, and Rare Disease ecosystems.
+        </p>
+      </div>
+
+      <!-- Live 3D Rotating Milestone Prism -->
+      <div class="prism-stage" title="Hover to pause 3D model">
+        <div class="prism-3d">
+          <div class="prism-face p-front">
+            <span>41+ YEARS</span>
+            <small>Pharma Legacy</small>
+          </div>
+          <div class="prism-face p-back">
+            <span>NPRD</span>
+            <small>Policy Shaping</small>
+          </div>
+          <div class="prism-face p-right">
+            <span>MD&rsquo;S CUP</span>
+            <small>2010 Winner</small>
+          </div>
+          <div class="prism-face p-left">
+            <span>SPC AWARD</span>
+            <small>Innovation 2023</small>
+          </div>
+          <div class="prism-face p-top">
+            <span>SHAALIG</span>
+            <small>New Delhi</small>
+          </div>
+          <div class="prism-face p-bottom">
+            <span>HOPE</span>
+            <small>Rare Disease</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Live Animated Career Impact Counters -->
+    <section class="kpi-grid" id="kpiSection">
+      <div class="kpi-card">
+        <div class="kpi-number" data-target="41" data-suffix="+">0</div>
+        <div class="kpi-label">Years in Pharma &amp; Diagnostics</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-number" data-target="25" data-suffix="%">0</div>
+        <div class="kpi-label">ESIC Share of Total RI Business</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-number" data-target="6" data-suffix=" States">0</div>
+        <div class="kpi-label">State Police Forces Unlocked</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-number" data-target="100" data-prefix=">" data-suffix="%">0</div>
+        <div class="kpi-label">Annual Target Achievement (Every AM Year)</div>
+      </div>
+    </section>
+
+    <!-- 3. Section 3.1: Executive Career Progression (3D Interactive Timeline) -->
+    <section>
+      <div class="section-header-wrap">
+        <h2 class="section-heading">EXECUTIVE CAREER PROGRESSION</h2>
+      </div>
+
+      <div class="timeline-container">
+      
+      <!-- Milestone 5 -->
+        <article class="timeline-card-3d tilt-card">
+          <div class="tl-top">
+            <span class="tl-tenure">1984 &ndash; 1991</span>
+            <span class="tl-org">Behring Diagnostics / Gufic Pvt. Ltd.</span>
+          </div>
+          <h3 class="tl-role">Diagnostic &amp; Medical Representative</h3>
+          <p class="tl-impact">
+            Built foundational diagnostic and pharmaceutical market coverage across <strong>Delhi, Punjab, Haryana, and Western UP</strong>.
+          </p>
+        </article>
+
+  <!-- Milestone 4 -->
+        <article class="timeline-card-3d tilt-card">
+          <div class="tl-top">
+            <span class="tl-tenure">1991 &ndash; 2004</span>
+            <span class="tl-org">Aventis / Hoechst Marion Roussel</span>
+          </div>
+          <h3 class="tl-role">Area Manager (Lantus &amp; Primary Care) / Medical Representative</h3>
+          <p class="tl-impact">
+            Spearheaded North India <strong>Lantus launch</strong>, HbA1c awareness campaigns with <strong>SRL Ranbaxy</strong>, and <strong>FREEDOM Meets</strong>; transitioned across 7 divisions with <strong>&gt;100% annual target achievement</strong> every Area Manager year.
+          </p>
+        </article>
+        
+        <!-- Milestone 3 -->
+        <article class="timeline-card-3d tilt-card">
+          <div class="tl-top">
+            <span class="tl-tenure">2005 &ndash; 2012</span>
+            <span class="tl-org">Sanofi-Aventis</span>
+          </div>
+          <h3 class="tl-role">Regional Business Manager (CNS &amp; Primary Care) / Area Manager (Critical Care)</h3>
+          <p class="tl-impact">
+            Led North India CNS and UP/Uttarakhand Primary Care territories with consistent year-on-year growth; led a <strong>14-member regional team</strong> to full incentive achievement.
+          </p>
+        </article>
+        
+        <!-- Milestone 2 -->
+        <article class="timeline-card-3d tilt-card">
+          <div class="tl-top">
+            <span class="tl-tenure">2012 &ndash; 2025</span>
+            <span class="tl-org">Sanofi-Genzyme (Rare Disease)</span>
+          </div>
+          <h3 class="tl-role">Market Access Manager / Associate Director / Head Institution Business</h3>
+          <p class="tl-impact">
+            Pioneered Lysosomal Storage Disorder (LSD) access across <strong>CGHS</strong>, <strong>Army</strong>, <strong>ESIC</strong> (expanded to <strong>25% of total RI business</strong>), <strong>CAPF</strong>, and <strong>6 State Police forces</strong>; contributed to <strong>NPRD formulation</strong>; negotiated Army, CGHS &amp; CoE rate contracts.
+          </p>
+        </article>
+
+         <!-- Milestone 1 -->
+        <article class="timeline-card-3d tilt-card">
+          <div class="tl-top">
+            <span class="tl-tenure">Mar 2025 &ndash; Present</span>
+            <span class="tl-org">Sanofi (Exclusive Full-Time Consultant)</span>
+          </div>
+          <h3 class="tl-role">Consultant Rare Disease Specialist (All-India)</h3>
+          <p class="tl-impact">
+            Overseeing all-India rare disease operations, national sales team, Reimbursable Institutions, Centres of Excellence (NPRD), and State Business portfolio execution.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. Section 3.2: Honours, Trophies & Recognition (6 3D Cards with Blank Image Slots) -->
+    <section>
+      <div class="section-header-wrap">
+        <h2 class="section-heading">HONOURS, TROPHIES &amp; RECOGNITION</h2>
+      </div>
+
+      <div class="honours-grid">
+
+        <!-- Honour 1 -->
+        <article class="honour-card-3d tilt-card">
+          <div class="honour-img-slot">
+            <img src="award-sanofi-rd.webp" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="honour-meta">
+            <span class="honour-tag">Corporate Recognition</span>
+            <span class="honour-num">01</span>
+          </div>
+          <h3 class="honour-title">Sanofi Rare Disease Recognition</h3>
+          <p class="honour-desc">
+            Formally recognized by <strong>Dr. Mayur Shah</strong> (Sales &amp; Customer Engagement Lead) for outstanding dedication and exceptional contributions to Sanofi&rsquo;s Rare Disease Business in India.
+          </p>
+        </article>
+
+        <!-- Honour 2 -->
+        <article class="honour-card-3d tilt-card">
+          <div class="honour-img-slot">
+            <img src="award-spc-2023.webp" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="honour-meta">
+            <span class="honour-tag">Innovation Award &bull; 2023</span>
+            <span class="honour-num">02</span>
+          </div>
+          <h3 class="honour-title">SPC Entrepreneurialism &amp; Innovation Award (2023) &ndash; Sanofi</h3>
+          <p class="honour-desc">
+            Awarded for pioneering entrepreneurial institutional access models and innovative market expansion across India&rsquo;s specialty healthcare landscape.
+          </p>
+        </article>
+
+        <!-- Honour 3 -->
+        <article class="honour-card-3d tilt-card">
+          <div class="honour-img-slot">
+            <img src="award-md-cup-2010.webp" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="honour-meta">
+            <span class="honour-tag">Leadership Trophy &bull; 2010</span>
+            <span class="honour-num">03</span>
+          </div>
+          <h3 class="honour-title">MD&rsquo;s Cup for Business Excellence (2010)</h3>
+          <p class="honour-desc">
+            Prestigious leadership trophy recognizing top-tier commercial execution, regional growth, and sustained business excellence.
+          </p>
+        </article>
+
+        <!-- Honour 4 -->
+        <article class="honour-card-3d tilt-card">
+          <div class="honour-img-slot">
+            <img src="award-cup-honour-2009.webp" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="honour-meta">
+            <span class="honour-tag">Team Excellence &bull; 2009</span>
+            <span class="honour-num">04</span>
+          </div>
+          <h3 class="honour-title">Cup of Honour (2009) &ndash; CNS Team, Sanofi-Aventis</h3>
+          <p class="honour-desc">
+            Awarded for exemplary teamwork (<em>&ldquo;Together Everyone Achieves More&rdquo;</em>) and high-impact regional performance leadership.
+          </p>
+        </article>
+
+        <!-- Honour 5 -->
+        <article class="honour-card-3d tilt-card">
+          <div class="honour-img-slot">
+            <img src="engagement-kiran-bedi.webp" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="honour-meta">
+            <span class="honour-tag">Public Health Leadership</span>
+            <span class="honour-num">05</span>
+          </div>
+          <h3 class="honour-title">Public Health &amp; Unconventional Market Leadership</h3>
+          <p class="honour-desc">
+            Partnered with Magsaysay Awardee <strong>Dr. Kiran Bedi</strong> on a Rabies &amp; Public Health patient awareness programme at <strong>Tihar Jail</strong>; pioneered institutional pharma engagement across Tihar Jail, hospitality, and educational institutions.
+          </p>
+        </article>
+
+        <!-- Honour 6 -->
+        <article class="honour-card-3d tilt-card">
+          <div class="honour-img-slot">
+            <img src="engagement-rita-joshi.webp" alt="" onerror="this.style.display='none'" />
+          </div>
+          <div class="honour-meta">
+            <span class="honour-tag">Policy &amp; Public Health</span>
+            <span class="honour-num">06</span>
+          </div>
+          <h3 class="honour-title">High-Level Policy &amp; Public Health Engagement</h3>
+          <p class="honour-desc">
+            Founder <strong>Sanjeev K. Bhatnagar</strong> engaging on public health and policy initiatives with <strong>Hon. Minister Smt. Rita Bahuguna Joshi</strong>.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // 1. Live 3D Tilt & Radial Glow Physics
+    const tiltCards = document.querySelectorAll('.tilt-card');
+
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -5;
+        const rotateY = ((x - centerX) / centerX) * 5;
+
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // 2. Live Animated KPI Counters on Scroll
+    const kpiNumbers = document.querySelectorAll('.kpi-number');
+    let kpiAnimated = false;
+
+    function animateCounters() {
+      if (kpiAnimated) return;
+      const section = document.getElementById('kpiSection');
+      const rect = section.getBoundingClientRect();
+
+      if (rect.top < window.innerHeight - 60) {
+        kpiAnimated = true;
+        kpiNumbers.forEach(el => {
+          const target = parseInt(el.getAttribute('data-target'), 10);
+          const prefix = el.getAttribute('data-prefix') || '';
+          const suffix = el.getAttribute('data-suffix') || '';
+          let current = 0;
+          const increment = Math.max(1, Math.ceil(target / 35));
+
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            el.textContent = `${prefix}${current}${suffix}`;
+          }, 32);
+        });
+      }
+    }
+
+    window.addEventListener('scroll', animateCounters);
+    window.addEventListener('load', animateCounters);
+  </script>
+
+</body>
+</html>

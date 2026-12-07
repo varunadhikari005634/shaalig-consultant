@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaalig Consultants | HOPE for Rare Disease Patients</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-black: #08080a;
+      --bg-surface: #111114;
+      --bg-card: #16161b;
+      --orange-bright: #ff6b00;
+      --orange-glow: #ff8524;
+      --gold-accent: #f59e0b;
+      --text-primary: #f5f5f7;
+      --text-muted: #b8b8c2;
+      --border-orange: rgba(255, 107, 0, 0.28);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-black);
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 107, 0, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 65%, rgba(245, 158, 11, 0.05) 0%, transparent 45%);
+    }
+
+    /* Main Navigation Bar */
+    header {
+      background-color: rgba(11, 11, 14, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-orange);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1.1rem 5%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.75rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      padding-bottom: 0.35rem;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--orange-bright);
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--orange-bright), var(--gold-accent));
+      border-radius: 2px;
+      box-shadow: 0 0 12px rgba(255, 107, 0, 0.7);
+    }
+
+    /* Main Container */
+    .main-wrapper {
+      max-width: 1160px;
+      margin: 2.2rem auto 4.5rem;
+      padding: 0 5%;
+      display: flex;
+      flex-direction: column;
+      gap: 2.85rem;
+      perspective: 1600px;
+    }
+
+    /* 1. Top Centered 3D Brand Showcase Box */
+    .brand-banner-card {
+      background: radial-gradient(circle at top, #24150b 0%, var(--bg-surface) 72%);
+      border: 1px solid var(--border-orange);
+      border-radius: 24px;
+      padding: 3.1rem 1.75rem 2.85rem;
+      text-align: center;
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.8),
+        0 0 40px rgba(255, 107, 0, 0.08);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, border-color 0.3s ease;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .brand-banner-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      background: radial-gradient(
+        600px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 107, 0, 0.14),
+        transparent 65%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .brand-banner-card:hover::before {
+      opacity: 1;
+    }
+
+    /* 3D Orbital Stage Around Logo */
+    .logo-3d-stage {
+      width: 215px;
+      height: 215px;
+      margin: 0 auto 1.45rem;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transform: translateZ(35px);
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .orbit-ring.outer {
+      width: 210px;
+      height: 210px;
+      border: 1.5px dashed rgba(255, 107, 0, 0.5);
+      box-shadow: 0 0 22px rgba(255, 107, 0, 0.18);
+      animation: spinOrbitRight 18s linear infinite;
+    }
+
+    .orbit-ring.inner {
+      width: 186px;
+      height: 186px;
+      border: 1.5px solid transparent;
+      border-top-color: var(--gold-accent);
+      border-bottom-color: var(--orange-bright);
+      animation: spinOrbitLeft 10s linear infinite;
+    }
+
+    @keyframes spinOrbitRight {
+      0%   { transform: rotateZ(0deg); }
+      100% { transform: rotateZ(360deg); }
+    }
+
+    @keyframes spinOrbitLeft {
+      0%   { transform: rotateZ(360deg); }
+      100% { transform: rotateZ(0deg); }
+    }
+
+    .banner-logo-wrap {
+      width: 162px;
+      height: 162px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      padding: 0;
+      border: 3px solid var(--orange-bright);
+      box-shadow:
+        0 0 38px rgba(255, 107, 0, 0.48),
+        inset 0 0 12px rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      z-index: 2;
+      animation: medallionFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes medallionFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50%      { transform: translateY(-5px) scale(1.02); }
+    }
+
+    .banner-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.12);
+      display: block;
+    }
+
+    .hero-pill-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      background: rgba(255, 107, 0, 0.12);
+      border: 1px solid rgba(255, 107, 0, 0.36);
+      padding: 0.34rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+      transform: translateZ(26px);
+    }
+
+    .banner-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.75rem, 3.8vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      color: var(--orange-bright);
+      text-shadow: 0 4px 24px rgba(255, 107, 0, 0.32);
+      margin-bottom: 0.45rem;
+      transform: translateZ(40px);
+    }
+
+    .banner-tagline {
+      font-size: clamp(0.98rem, 2vw, 1.14rem);
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      transform: translateZ(28px);
+    }
+
+    /* 1.5 Live 3D Impact Counters Strip */
+    .metrics-3d-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.35rem;
+      perspective: 1200px;
+    }
+
+    .metric-3d-card {
+      background: linear-gradient(155deg, #18181f 0%, #101014 100%);
+      border: 1px solid var(--border-orange);
+      border-radius: 18px;
+      padding: 1.55rem 1.25rem;
+      text-align: center;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.65);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .metric-3d-card:hover {
+      border-color: var(--orange-bright);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.8), 0 0 24px rgba(255, 107, 0, 0.2);
+    }
+
+    .metric-val {
+      font-family: 'Cinzel', serif;
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--orange-bright);
+      text-shadow: 0 2px 16px rgba(255, 107, 0, 0.3);
+      line-height: 1.15;
+      margin-bottom: 0.35rem;
+      transform: translateZ(24px);
+    }
+
+    .metric-lbl {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      transform: translateZ(16px);
+    }
+
+    /* Shared Section Header Style */
+    .content-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.45rem;
+    }
+
+    .section-header-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--border-orange);
+    }
+
+    .section-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      color: var(--orange-bright);
+      text-shadow: 0 2px 14px rgba(255, 107, 0, 0.25);
+    }
+
+    .section-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      background: rgba(255, 107, 0, 0.1);
+      border: 1px solid var(--border-orange);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    /* 2. 3D Consultancy Note Box */
+    .note-box-card {
+      background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-surface) 100%);
+      border: 1px solid var(--border-orange);
+      border-radius: 22px;
+      padding: 2.35rem 2.6rem;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68);
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .note-box-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange-bright), var(--gold-accent));
+    }
+
+    .note-box-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: radial-gradient(
+        520px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 107, 0, 0.12),
+        transparent 65%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .note-box-card:hover::after {
+      opacity: 1;
+    }
+
+    .note-box-card:hover {
+      border-color: var(--orange-bright);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.82), 0 0 28px rgba(255, 107, 0, 0.16);
+    }
+
+    .note-text {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      line-height: 1.86;
+      margin-bottom: 1.15rem;
+      transform: translateZ(22px);
+    }
+
+    .note-text strong {
+      color: var(--orange-glow);
+      font-weight: 600;
+    }
+
+    .note-text em {
+      color: #ffffff;
+      font-style: italic;
+    }
+
+    .note-text:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 3. Founding Heritage ("What We Did Previously") - 4 Interactive 3D Floating Boxes */
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.75rem;
+      perspective: 1400px;
+    }
+
+    .floating-box {
+      background: linear-gradient(155deg, #19191f 0%, #101014 100%);
+      border: 1px solid rgba(255, 107, 0, 0.32);
+      border-radius: 22px;
+      padding: 2.15rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.75),
+        0 0 26px rgba(255, 107, 0, 0.08);
+      transition: transform 0.2s ease-out,
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .floating-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: radial-gradient(
+        450px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 107, 0, 0.15),
+        transparent 65%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .floating-box:hover::before {
+      opacity: 1;
+    }
+
+    .floating-box:hover {
+      border-color: var(--orange-bright);
+      box-shadow:
+        0 26px 54px rgba(0, 0, 0, 0.88),
+        0 0 34px rgba(255, 107, 0, 0.24);
+    }
+
+    .floating-box::after {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 130px;
+      height: 130px;
+      background: radial-gradient(circle, rgba(255, 107, 0, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .fb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      transform: translateZ(26px);
+    }
+
+    .fb-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange-bright);
+      background: rgba(255, 107, 0, 0.12);
+      border: 1px solid rgba(255, 107, 0, 0.35);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .fb-number {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: rgba(245, 158, 11, 0.62);
+    }
+
+    .fb-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--orange-glow);
+      margin-bottom: 0.75rem;
+      transform: translateZ(34px);
+    }
+
+    .fb-body {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.78;
+      margin-bottom: 1.2rem;
+      transform: translateZ(22px);
+    }
+
+    .fb-body strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.52rem;
+      transform: translateZ(28px);
+    }
+
+    .info-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #ffd8b8;
+      background: rgba(255, 107, 0, 0.11);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      padding: 0.32rem 0.75rem;
+      border-radius: 8px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .floating-box:hover .info-pill {
+      border-color: rgba(255, 107, 0, 0.55);
+      background: rgba(255, 107, 0, 0.16);
+    }
+
+    /* 4. Portal Content Grid (4 3D Strategic Pillar Cards) */
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.65rem;
+      perspective: 1400px;
+    }
+
+    .pillar-card {
+      background: linear-gradient(155deg, #18181e 0%, #101014 100%);
+      border: 1px solid var(--border-orange);
+      border-radius: 20px;
+      padding: 2.05rem 1.9rem;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      transition: transform 0.2s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+      --mouse-x: 50%;
+      --mouse-y: 50%;
+    }
+
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange-bright), var(--gold-accent));
+      opacity: 0.8;
+    }
+
+    .pillar-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      background: radial-gradient(
+        450px circle at var(--mouse-x) var(--mouse-y),
+        rgba(255, 107, 0, 0.14),
+        transparent 65%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .pillar-card:hover::after {
+      opacity: 1;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--orange-bright);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85), 0 0 28px rgba(255, 107, 0, 0.2);
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      gap: 0.95rem;
+      margin-bottom: 1rem;
+      transform: translateZ(30px);
+    }
+
+    .pillar-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.25), rgba(245, 158, 11, 0.14));
+      border: 1px solid rgba(255, 107, 0, 0.5);
+      color: var(--orange-bright);
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(255, 107, 0, 0.22);
+    }
+
+    .pillar-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--orange-glow);
+    }
+
+    .pillar-desc {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.78;
+      transform: translateZ(22px);
+    }
+
+    /* 5. Bottom Box: 3D Elevated Landscape Auto-Sliding Image Carousel */
+    .landscape-slider-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-orange);
+      border-radius: 22px;
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 8.5;
+      max-height: 500px;
+      box-shadow:
+        0 24px 55px rgba(0, 0, 0, 0.82),
+        0 0 32px rgba(255, 107, 0, 0.1);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .landscape-slider-card:hover {
+      border-color: var(--orange-bright);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.9),
+        0 0 38px rgba(255, 107, 0, 0.2);
+    }
+
+    .slides-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 6s ease;
+    }
+
+    .landscape-slider-card:hover .slide img {
+      transform: scale(1.04);
+    }
+
+    .slide-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 3.2rem 1.85rem 1.4rem;
+      background: linear-gradient(to top, rgba(8, 8, 10, 0.97) 25%, transparent);
+      color: var(--orange-glow);
+      font-size: 1rem;
+      font-weight: 600;
+      padding-right: 6.5rem;
+    }
+
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border-orange);
+      background-color: rgba(12, 12, 15, 0.88);
+      color: var(--orange-bright);
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s ease;
+      z-index: 5;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    }
+
+    .slider-btn:hover {
+      background-color: var(--orange-bright);
+      color: #ffffff;
+      border-color: var(--orange-bright);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .slider-btn.prev { left: 18px; }
+    .slider-btn.next { right: 18px; }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 20px;
+      right: 22px;
+      display: flex;
+      gap: 7px;
+      z-index: 5;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background-color: var(--orange-bright);
+      width: 26px;
+      border-radius: 99px;
+      box-shadow: 0 0 10px rgba(255, 107, 0, 0.7);
+    }
+
+    /* Mobile & Tablet Responsive Rules */
+    @media (max-width: 900px) {
+      .metrics-3d-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 0.95rem 4%;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.25rem;
+      }
+
+      .nav-links a {
+        font-size: 0.9rem;
+      }
+
+      .main-wrapper {
+        margin: 1.4rem auto 2.8rem;
+        gap: 1.95rem;
+      }
+
+      .brand-banner-card {
+        padding: 2.1rem 1.2rem;
+      }
+
+      .logo-3d-stage {
+        width: 168px;
+        height: 168px;
+      }
+
+      .orbit-ring.outer {
+        width: 164px;
+        height: 164px;
+      }
+
+      .orbit-ring.inner {
+        width: 146px;
+        height: 146px;
+      }
+
+      .banner-logo-wrap {
+        width: 128px;
+        height: 128px;
+      }
+
+      .section-header-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .note-box-card {
+        padding: 1.65rem 1.35rem;
+      }
+
+      .note-text {
+        font-size: 0.95rem;
+        line-height: 1.78;
+      }
+
+      .heritage-grid,
+      .portal-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      .floating-box,
+      .pillar-card {
+        padding: 1.6rem 1.35rem;
+      }
+
+      .landscape-slider-card {
+        aspect-ratio: 16 / 10;
+        border-radius: 16px;
+      }
+
+      .slide-caption {
+        font-size: 0.82rem;
+        padding: 2rem 1rem 0.9rem;
+        padding-right: 4.5rem;
+      }
+
+      .slider-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 1.05rem;
+      }
+
+      .slider-btn.prev { left: 10px; }
+      .slider-btn.next { right: 10px; }
+
+      .slider-dots {
+        bottom: 13px;
+        right: 14px;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .metrics-3d-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Centered Navigation Bar -->
+  <header>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="achievements.html">Achievements</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+  </header>
+
+  <!-- Main Home Page Content -->
+  <main class="main-wrapper">
+
+    <!-- 1. Top Centered 3D Brand Showcase Box with Orbital Rings -->
+    <section class="brand-banner-card tilt-card">
+      <div class="logo-3d-stage">
+        <div class="orbit-ring outer"></div>
+        <div class="orbit-ring inner"></div>
+        <div class="banner-logo-wrap">
+          <img src="images/logo.webp" alt="Shaalig Consultants Logo" />
+        </div>
+      </div>
+      <h1 class="banner-title">SHAALIG CONSULTANTS</h1>
+      <p class="banner-tagline">&ldquo;HOPE for Rare Disease Patients&rdquo;</p>
+    </section>
+
+    <!-- 1.5 Live Animated 3D Impact Metrics Bar -->
+    <section class="metrics-3d-grid" id="homeMetrics">
+      <div class="metric-3d-card tilt-card">
+        <div class="metric-val" data-target="41" data-suffix="+">0</div>
+        <div class="metric-lbl">Years Pharma &amp; Diagnostics Legacy</div>
+      </div>
+      <div class="metric-3d-card tilt-card">
+        <div class="metric-val" data-target="2012" data-prefix="Since ">0</div>
+        <div class="metric-lbl">Pioneering Rare Disease Access</div>
+      </div>
+      <div class="metric-3d-card tilt-card">
+        <div class="metric-val" data-target="5" data-suffix=" Giants">0</div>
+        <div class="metric-lbl">Global Healthcare Leadership Roles</div>
+      </div>
+      <div class="metric-3d-card tilt-card">
+        <div class="metric-val" data-target="4" data-suffix=" Pillars">0</div>
+        <div class="metric-lbl">Strategic Portal Objectives</div>
+      </div>
+    </section>
+
+    <!-- 2. Consultancy Note (Heading Outside, 3D Card Inside) -->
+    <section class="content-section">
+      <div class="section-header-wrap">
+        <h2 class="section-heading">CONSULTANCY NOTE</h2>
+        <span class="section-badge">41+ Years of Pharma &amp; Rare Disease Leadership</span>
+      </div>
+
+      <div class="note-box-card tilt-card">
+        <p class="note-text">
+          Welcome to <strong>Shaalig Consultants</strong> — a premier Rare Disease Consultancy and strategic pharmaceutical advisory practice based in New Delhi, India. Built upon over <strong>41 years</strong> of progressive leadership in pharmaceuticals and diagnostics led by Founder <strong>Sanjeev K. Bhatnagar</strong>, our consultancy bridges complex healthcare policies, institutional procurement channels, and life-saving therapies for patients nationwide.
+        </p>
+        <p class="note-text">
+          Guided by our core ethos, <em>&ldquo;HOPE for Rare Disease Patients,&rdquo;</em> we empower pharmaceutical innovators, healthcare institutions, Centres of Excellence (CoEs), and patient advocacy ecosystems through specialized Rare Disease Market Access, CARES Account Management, and Field Force Excellence.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. Founding Heritage ("What We Did Previously") - 4 3D Floating Boxes -->
+    <section class="content-section">
+      <div class="section-header-wrap">
+        <h2 class="section-heading">FOUNDING HERITAGE</h2>
+        <span class="section-badge">What We Did Previously</span>
+      </div>
+
+      <div class="heritage-grid">
+        <!-- Floating Box 1: Executive Leadership -->
+        <article class="floating-box tilt-card">
+          <div class="fb-header">
+            <span class="fb-tag">Executive Legacy</span>
+            <span class="fb-number">01</span>
+          </div>
+          <h3 class="fb-title">41+ Years of Healthcare Leadership</h3>
+          <p class="fb-body">
+            Shaalig Consultants is built upon over <strong>four decades</strong> of progressive pharmaceutical and diagnostics leadership led by Founder <strong>Sanjeev K. Bhatnagar</strong>, bringing deep institutional insight to Rare Disease and Strategic Pharma Business Consulting.
+          </p>
+          <div class="pill-group">
+            <span class="info-pill">41+ Years Experience</span>
+            <span class="info-pill">Pharma &amp; Diagnostics</span>
+          </div>
+        </article>
+
+        <!-- Floating Box 2: Global Healthcare Organizations -->
+        <article class="floating-box tilt-card">
+          <div class="fb-header">
+            <span class="fb-tag">Corporate Pedigree</span>
+            <span class="fb-number">02</span>
+          </div>
+          <h3 class="fb-title">Global Healthcare Organizations</h3>
+          <p class="fb-body">
+            Prior to establishing Shaalig Consultants as a dedicated advisory practice, the founder held senior leadership roles across renowned global healthcare enterprises driving commercial excellence in India.
+          </p>
+          <div class="pill-group">
+            <span class="info-pill">Sanofi / Sanofi-Genzyme</span>
+            <span class="info-pill">Aventis</span>
+            <span class="info-pill">Hoechst Marion Roussel (HMR)</span>
+            <span class="info-pill">Behring Diagnostics</span>
+            <span class="info-pill">Gufic Pvt. Ltd.</span>
+          </div>
+        </article>
+
+        <!-- Floating Box 3: Rare Disease & Policy Pioneer -->
+        <article class="floating-box tilt-card">
+          <div class="fb-header">
+            <span class="fb-tag">Rare Disease Domain &bull; Since 2012</span>
+            <span class="fb-number">03</span>
+          </div>
+          <h3 class="fb-title">LSD Access &amp; NPRD Policy Shaping</h3>
+          <p class="fb-body">
+            Specifically since <strong>2012</strong> in the Rare Disease domain, this foundational work pioneered India&rsquo;s most complex institutional access pathways for <strong>Lysosomal Storage Disorders (LSDs)</strong> and shaped policy engagement around India&rsquo;s <strong>National Policy for Rare Diseases (NPRD)</strong>.
+          </p>
+          <div class="pill-group">
+            <span class="info-pill">Lysosomal Storage Disorders (LSDs)</span>
+            <span class="info-pill">NPRD Policy Engagement</span>
+          </div>
+        </article>
+
+        <!-- Floating Box 4: Multi-Therapeutic Team Architecture -->
+        <article class="floating-box tilt-card">
+          <div class="fb-header">
+            <span class="fb-tag">Commercial Architecture</span>
+            <span class="fb-number">04</span>
+          </div>
+          <h3 class="fb-title">High-Performing Teams Across Specialties</h3>
+          <p class="fb-body">
+            Built high-performing sales and institutional account teams from the ground up across major specialty and diagnostic portfolios, including landmark launches such as <strong>Lantus</strong>.
+          </p>
+          <div class="pill-group">
+            <span class="info-pill">Diabetes (Lantus Launch)</span>
+            <span class="info-pill">Critical Care</span>
+            <span class="info-pill">CNS</span>
+            <span class="info-pill">Primary Care</span>
+            <span class="info-pill">Diagnostics</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Portal Content (4 3D Strategic Pillar Cards) -->
+    <section class="content-section">
+      <div class="section-header-wrap">
+        <h2 class="section-heading">PORTAL CONTENT</h2>
+        <span class="section-badge">Strategic Pillars &amp; Measurable Objectives</span>
+      </div>
+
+      <div class="portal-grid">
+        <!-- Box 1: Primary Mission -->
+        <article class="pillar-card tilt-card">
+          <div class="pillar-top">
+            <div class="pillar-icon">&#9733;</div>
+            <h3 class="pillar-title">Primary Mission</h3>
+          </div>
+          <p class="pillar-desc">
+            Deliver accessible, sustainable, and timely therapy pathways for Rare Disease patients across conventional and unconventional government, defence, and public institutions in India.
+          </p>
+        </article>
+
+        <!-- Box 2: Policy & CoE Alignment -->
+        <article class="pillar-card tilt-card">
+          <div class="pillar-top">
+            <div class="pillar-icon">&#9670;</div>
+            <h3 class="pillar-title">Policy &amp; CoE Alignment</h3>
+          </div>
+          <p class="pillar-desc">
+            Facilitate seamless collaboration between pharma innovators, Centres of Excellence (CoEs) under NPRD, and Patient Advocacy Groups (LSDSS, ORDI, RDIF).
+          </p>
+        </article>
+
+        <!-- Box 3: Institutional Expansion -->
+        <article class="pillar-card tilt-card">
+          <div class="pillar-top">
+            <div class="pillar-icon">&#9650;</div>
+            <h3 class="pillar-title">Institutional Expansion</h3>
+          </div>
+          <p class="pillar-desc">
+            Unlock non-traditional reimbursement channels&mdash;including Armed Forces, CAPF, State Police, ESIC, CGHS, and public sector undertakings&mdash;for orphan and specialty therapies.
+          </p>
+        </article>
+
+        <!-- Box 4: Capability Building -->
+        <article class="pillar-card tilt-card">
+          <div class="pillar-top">
+            <div class="pillar-icon">&#9632;</div>
+            <h3 class="pillar-title">Capability Building</h3>
+          </div>
+          <p class="pillar-desc">
+            Equip pharmaceutical sales and key account teams with structured training, territory guides, and ethical KOL engagement frameworks to sustain therapy retention.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Bottom Box: Landscape Auto-Sliding Image Carousel -->
+    <section class="landscape-slider-card" id="heroCarousel">
+      <div class="slides-track" id="slidesTrack">
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1400&q=80" alt="Rare Disease Healthcare Advisory" />
+          <div class="slide-caption">Bridging Life-Saving Therapies &amp; Institutional Healthcare Pathways Across India</div>
+        </div>
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1400&q=80" alt="Pharmaceutical Strategic Consulting" />
+          <div class="slide-caption">41+ Years of Pharmaceutical Leadership &amp; Rare Disease Market Access</div>
+        </div>
+        <div class="slide">
+          <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1400&q=80" alt="Centres of Excellence & Institutional Access" />
+          <div class="slide-caption">Partnering with Centres of Excellence, Public Institutions &amp; Patient Ecosystems</div>
+        </div>
+      </div>
+
+      <button class="slider-btn prev" onclick="manualSlide(-1)" aria-label="Previous Image">&#8249;</button>
+      <button class="slider-btn next" onclick="manualSlide(1)" aria-label="Next Image">&#8250;</button>
+
+      <div class="slider-dots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // 1. Live 3D Perspective Tilt & Spotlight Glow Physics
+    const tiltCards = document.querySelectorAll('.tilt-card');
+
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const isLargeBanner = card.classList.contains('brand-banner-card') || card.classList.contains('note-box-card');
+        const intensity = isLargeBanner ? 2.5 : 5.5;
+
+        const rotateX = ((y - centerY) / centerY) * -intensity;
+        const rotateY = ((x - centerX) / centerX) * intensity;
+
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // 2. Animated Impact Metrics Counter
+    const metricVals = document.querySelectorAll('.metric-val');
+    let metricsDone = false;
+
+    function runMetricCounters() {
+      if (metricsDone) return;
+      const section = document.getElementById('homeMetrics');
+      const rect = section.getBoundingClientRect();
+
+      if (rect.top < window.innerHeight - 40) {
+        metricsDone = true;
+        metricVals.forEach(el => {
+          const target = parseInt(el.getAttribute('data-target'), 10);
+          const prefix = el.getAttribute('data-prefix') || '';
+          const suffix = el.getAttribute('data-suffix') || '';
+          const startVal = target > 100 ? target - 30 : 0;
+          let current = startVal;
+          const step = Math.max(1, Math.ceil((target - startVal) / 30));
+
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            el.textContent = `${prefix}${current}${suffix}`;
+          }, 30);
+        });
+      }
+    }
+
+    window.addEventListener('scroll', runMetricCounters);
+    window.addEventListener('load', runMetricCounters);
+
+    // 3. Auto-Sliding Landscape Carousel
+    let currentSlide = 0;
+    const track = document.getElementById('slidesTrack');
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const carousel = document.getElementById('heroCarousel');
+    let autoSlideTimer;
+
+    function updateSlider() {
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentSlide);
+      });
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      updateSlider();
+    }
+
+    function manualSlide(step) {
+      currentSlide = (currentSlide + step + slides.length) % slides.length;
+      updateSlider();
+      resetAutoSlide();
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlider();
+      resetAutoSlide();
+    }
+
+    function startAutoSlide() {
+      autoSlideTimer = setInterval(nextSlide, 3500);
+    }
+
+    function resetAutoSlide() {
+      clearInterval(autoSlideTimer);
+      startAutoSlide();
+    }
+
+    carousel.addEventListener('mouseenter', () => clearInterval(autoSlideTimer));
+    carousel.addEventListener('mouseleave', startAutoSlide);
+
+    startAutoSlide();
+  </script>
+
+</body>
+</html>
