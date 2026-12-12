@@ -6,18 +6,18 @@
   <title>Contact Us | Shaalig Consultants</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-black: #08080a;
-      --bg-surface: #111114;
-      --bg-card: #16161b;
-      --orange-bright: #ff6b00;
-      --orange-glow: #ff8524;
-      --gold-accent: #f59e0b;
-      --text-primary: #f5f5f7;
-      --text-muted: #c2c2cc;
-      --border-orange: rgba(255, 107, 0, 0.28);
+      --bg-white: #ffffff;
+      --bg-surface: #fafafa;
+      --bg-soft-tint: #fff8f2;
+      --orange-primary: #ff6b00;
+      --orange-deep: #e05a00;
+      --orange-border: rgba(255, 107, 0, 0.28);
+      --black-ink: #0f0f12;
+      --black-body: #242429;
+      --black-muted: #4b4b54;
     }
 
     * {
@@ -28,20 +28,23 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-black);
-      color: var(--text-primary);
+      background-color: var(--bg-white);
+      color: var(--black-ink);
       line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 107, 0, 0.045) 0%, transparent 42%),
+        radial-gradient(circle at 88% 70%, rgba(255, 107, 0, 0.04) 0%, transparent 45%);
     }
 
-    /* Centered Navigation Bar (Matches Home, Services & Achievements Pages) */
+    /* Centered Navigation Bar (Consistent Across All Pages) */
     header {
-      background-color: rgba(11, 11, 14, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-orange);
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid var(--orange-primary);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -49,6 +52,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      box-shadow: 0 4px 20px rgba(15, 15, 18, 0.05);
     }
 
     .nav-links {
@@ -61,10 +65,10 @@
 
     .nav-links a {
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.98rem;
       letter-spacing: 0.04em;
-      color: var(--text-primary);
+      color: var(--black-ink);
       padding-bottom: 0.35rem;
       position: relative;
       transition: color 0.25s ease;
@@ -72,7 +76,7 @@
 
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--orange-bright);
+      color: var(--orange-primary);
     }
 
     .nav-links a.active::after {
@@ -81,10 +85,10 @@
       left: 0;
       bottom: 0;
       width: 100%;
-      height: 2.5px;
-      background: linear-gradient(90deg, var(--orange-bright), var(--gold-accent));
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange-primary), var(--orange-deep));
       border-radius: 2px;
-      box-shadow: 0 0 10px rgba(255, 107, 0, 0.6);
+      box-shadow: 0 2px 8px rgba(255, 107, 0, 0.35);
     }
 
     /* Main Content Wrapper */
@@ -103,12 +107,15 @@
     .contact-banner-card {
       width: 100%;
       max-width: 880px;
-      background: radial-gradient(circle at top, #1d140e 0%, var(--bg-surface) 75%);
-      border: 1px solid var(--border-orange);
+      background: linear-gradient(180deg, #fffaf5 0%, #ffffff 78%);
+      border: 1.5px solid var(--orange-border);
+      border-top: 5px solid var(--orange-primary);
       border-radius: 22px;
       padding: 3.1rem 2.5rem;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72), 0 0 35px rgba(255, 107, 0, 0.06);
+      box-shadow:
+        0 20px 48px rgba(15, 15, 18, 0.07),
+        0 4px 16px rgba(255, 107, 0, 0.06);
     }
 
     .banner-title {
@@ -116,18 +123,17 @@
       font-size: clamp(1.85rem, 3.5vw, 2.55rem);
       font-weight: 800;
       letter-spacing: 0.1em;
-      color: var(--orange-bright);
-      text-shadow: 0 0 22px rgba(255, 107, 0, 0.35);
+      color: var(--orange-primary);
       margin-bottom: 1.05rem;
     }
 
     .banner-desc {
       max-width: 680px;
       margin: 0 auto;
-      color: var(--text-primary);
+      color: var(--black-body);
       font-size: 1.02rem;
       line-height: 1.82;
-      font-weight: 400;
+      font-weight: 500;
     }
 
     /* 2. Five Contact Cards Row */
@@ -139,8 +145,9 @@
     }
 
     .contact-item-card {
-      background: linear-gradient(165deg, #18181d 0%, #111115 100%);
-      border: 1px solid var(--border-orange);
+      background-color: var(--bg-white);
+      border: 1.5px solid var(--orange-border);
+      border-bottom: 3.5px solid var(--orange-primary);
       border-radius: 20px;
       padding: 2.2rem 1.15rem 2rem;
       text-align: center;
@@ -149,14 +156,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-start;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.68);
+      box-shadow: 0 14px 34px rgba(15, 15, 18, 0.06);
       transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
     }
 
     .contact-item-card:hover {
       transform: translateY(-6px);
-      border-color: var(--orange-bright);
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.85), 0 0 26px rgba(255, 107, 0, 0.22);
+      border-color: var(--orange-primary);
+      box-shadow: 0 20px 42px rgba(15, 15, 18, 0.11), 0 0 22px rgba(255, 107, 0, 0.12);
     }
 
     /* Icon Image Slot */
@@ -164,21 +171,22 @@
       width: 68px;
       height: 68px;
       border-radius: 16px;
-      background-color: #0d0d10;
+      background-color: var(--bg-soft-tint);
       border: 1.5px solid rgba(255, 107, 0, 0.45);
-      box-shadow: 0 0 24px rgba(255, 107, 0, 0.16);
+      box-shadow: 0 6px 18px rgba(255, 107, 0, 0.14);
       margin-bottom: 1.35rem;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: border-color 0.28s ease, box-shadow 0.28s ease;
+      transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
     }
 
     .contact-item-card:hover .icon-upload-slot {
-      border-color: var(--orange-bright);
-      box-shadow: 0 0 28px rgba(255, 107, 0, 0.32);
+      border-color: var(--orange-primary);
+      box-shadow: 0 10px 24px rgba(255, 107, 0, 0.24);
+      transform: scale(1.05);
     }
 
     .icon-upload-slot img {
@@ -194,29 +202,31 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--orange-bright);
+      color: var(--orange-primary);
       margin-bottom: 0.55rem;
     }
 
     .card-detail {
       font-size: 0.83rem;
-      font-weight: 500;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--black-body);
       line-height: 1.55;
       word-break: break-word;
     }
 
     /* Subtle Corporate Registration Line at Bottom */
     .corporate-strip {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--black-muted);
       text-align: center;
       letter-spacing: 0.03em;
       margin-top: 0.5rem;
     }
 
     .corporate-strip strong {
-      color: var(--orange-glow);
+      color: var(--orange-primary);
+      font-weight: 800;
     }
 
     /* Tablet & Mobile Responsive Breakpoints */
