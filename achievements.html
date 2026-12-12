@@ -106,7 +106,7 @@
       border-radius: 22px;
       padding: 2.85rem 2.6rem;
       display: grid;
-      grid-template-columns: 230px 1.4fr 180px;
+      grid-template-columns: 230px 1.35fr 210px;
       align-items: center;
       gap: 2.2rem;
       box-shadow:
@@ -174,23 +174,23 @@
       font-weight: 700;
     }
 
-    /* 3D Rotating Crest Prism */
+    /* 3D Rotating Crest Prism (Fixed Opaque Faces & Proper Sizing) */
     .prism-stage {
-      width: 165px;
-      height: 165px;
+      width: 195px;
+      height: 195px;
       margin: 0 auto;
-      perspective: 750px;
+      perspective: 900px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .prism-3d {
-      width: 104px;
-      height: 104px;
+      width: 126px;
+      height: 126px;
       position: relative;
       transform-style: preserve-3d;
-      animation: spinPrism 13s linear infinite;
+      animation: spinPrism 14s linear infinite;
     }
 
     .prism-stage:hover .prism-3d {
@@ -198,47 +198,55 @@
     }
 
     @keyframes spinPrism {
-      0%   { transform: rotateX(18deg) rotateY(0deg); }
-      100% { transform: rotateX(18deg) rotateY(360deg); }
+      0%   { transform: rotateX(-12deg) rotateY(0deg); }
+      100% { transform: rotateX(-12deg) rotateY(360deg); }
     }
 
     .prism-face {
       position: absolute;
-      width: 104px;
-      height: 104px;
+      width: 126px;
+      height: 126px;
       border: 2px solid var(--orange-primary);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 244, 234, 0.94));
+      border-radius: 6px;
+      background: linear-gradient(145deg, #ffffff 0%, #fff4eb 100%);
       box-shadow:
-        inset 0 0 16px rgba(255, 107, 0, 0.14),
-        0 6px 18px rgba(15, 15, 18, 0.08);
+        inset 0 0 14px rgba(255, 107, 0, 0.14),
+        0 8px 20px rgba(15, 15, 18, 0.08);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 0.4rem;
+      padding: 0.55rem 0.45rem;
+      overflow: hidden;
     }
 
     .prism-face span {
       font-family: 'Cinzel', serif;
-      font-size: 0.78rem;
+      font-size: 0.68rem;
       font-weight: 800;
+      line-height: 1.25;
       color: var(--orange-primary);
+      display: block;
     }
 
     .prism-face small {
-      font-size: 0.62rem;
+      font-size: 0.56rem;
       font-weight: 700;
+      line-height: 1.25;
       color: var(--black-ink);
-      margin-top: 2px;
+      margin-top: 4px;
+      display: block;
     }
 
-    .p-front  { transform: rotateY(0deg) translateZ(52px); }
-    .p-back   { transform: rotateY(180deg) translateZ(52px); }
-    .p-right  { transform: rotateY(90deg) translateZ(52px); }
-    .p-left   { transform: rotateY(-90deg) translateZ(52px); }
-    .p-top    { transform: rotateX(90deg) translateZ(52px); }
-    .p-bottom { transform: rotateX(-90deg) translateZ(52px); }
+    .p-front  { transform: rotateY(0deg) translateZ(63px); }
+    .p-back   { transform: rotateY(180deg) translateZ(63px); }
+    .p-right  { transform: rotateY(90deg) translateZ(63px); }
+    .p-left   { transform: rotateY(-90deg) translateZ(63px); }
+    .p-top    { transform: rotateX(90deg) translateZ(63px); }
+    .p-bottom { transform: rotateX(-90deg) translateZ(63px); }
 
     /* 2. Live Animated KPI Strip */
     .kpi-grid {
@@ -650,7 +658,7 @@
             <small>Pharma Legacy</small>
           </div>
           <div class="prism-face p-back">
-            <span>Cup Of Honor &amp; Team Excellence Trophy</span>
+            <span>CUP OF HONOR &amp; TEAM TROPHY</span>
             <small>2008, 2009, 2010</small>
           </div>
           <div class="prism-face p-right">
@@ -659,7 +667,7 @@
           </div>
           <div class="prism-face p-left">
             <span>SPC AWARD</span>
-            <small>Entrepreneurialism &amp; Innovation Award 2023</small>
+            <small>Innovation Award 2023</small>
           </div>
           <div class="prism-face p-top">
             <span>SHAALIG</span>
