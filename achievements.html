@@ -174,7 +174,7 @@
       font-weight: 700;
     }
 
-    /* 3D Rotating Crest Prism (Fixed Opaque Faces & Proper Sizing) */
+    /* 3D Rotating Crest Prism */
     .prism-stage {
       width: 195px;
       height: 195px;
@@ -272,15 +272,7 @@
       box-shadow: 0 18px 36px rgba(15, 15, 18, 0.09), 0 0 20px rgba(255, 107, 0, 0.1);
     }
 
-    .kpi-number {
-      font-family: 'Cinzel', serif;
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--orange-primary);
-      line-height: 1.15;
-      margin-bottom: 0.35rem;
-    }
-
+    .kpi-number,
     .kpi-text {
       font-family: 'Cinzel', serif;
       font-size: 2rem;
@@ -690,7 +682,7 @@
       </div>
     </section>
 
-<!-- 2. Live Animated Career Impact Counters -->
+    <!-- 2. Live Animated Career Impact Counters -->
     <section class="kpi-grid" id="kpiSection">
       <div class="kpi-card">
         <div class="kpi-number" data-target="41" data-suffix="+">0</div>
@@ -926,7 +918,10 @@
       if (rect.top < window.innerHeight - 60) {
         kpiAnimated = true;
         kpiNumbers.forEach(el => {
-          const target = parseInt(el.getAttribute('data-target'), 10);
+          const rawTarget = el.getAttribute('data-target');
+          if (!rawTarget) return;
+
+          const target = parseInt(rawTarget, 10);
           const prefix = el.getAttribute('data-prefix') || '';
           const suffix = el.getAttribute('data-suffix') || '';
           let current = 0;
