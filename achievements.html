@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Experience | Shaalig Consultants — Founder Profile &amp; Track Record</title>
+  <title>Experiences | Shaalig Consultants — Founder Profile &amp; Track Record</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-black: #08080a;
-      --bg-surface: #111114;
-      --bg-card: #16161b;
-      --orange-bright: #ff6b00;
-      --orange-glow: #ff8524;
-      --gold-accent: #f59e0b;
-      --text-primary: #f5f5f7;
-      --text-muted: #b8b8c2;
-      --border-orange: rgba(255, 107, 0, 0.28);
+      --bg-white: #ffffff;
+      --bg-surface: #fafafa;
+      --bg-soft-tint: #fff8f2;
+      --orange-primary: #ff6b00;
+      --orange-deep: #e05a00;
+      --orange-border: rgba(255, 107, 0, 0.28);
+      --black-ink: #0f0f12;
+      --black-body: #242429;
+      --black-muted: #4b4b54;
     }
 
     * {
@@ -28,17 +28,20 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-black);
-      color: var(--text-primary);
+      background-color: var(--bg-white);
+      color: var(--black-ink);
       line-height: 1.65;
       overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 107, 0, 0.045) 0%, transparent 42%),
+        radial-gradient(circle at 88% 70%, rgba(255, 107, 0, 0.04) 0%, transparent 45%);
     }
 
     /* Centered Navigation Bar (Consistent Across All Pages) */
     header {
-      background-color: rgba(11, 11, 14, 0.95);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-orange);
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 2px solid var(--orange-primary);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -46,6 +49,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
+      box-shadow: 0 4px 20px rgba(15, 15, 18, 0.05);
     }
 
     .nav-links {
@@ -58,10 +62,10 @@
 
     .nav-links a {
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.98rem;
       letter-spacing: 0.04em;
-      color: var(--text-primary);
+      color: var(--black-ink);
       padding-bottom: 0.35rem;
       position: relative;
       transition: color 0.25s ease;
@@ -69,7 +73,7 @@
 
     .nav-links a:hover,
     .nav-links a.active {
-      color: var(--orange-bright);
+      color: var(--orange-primary);
     }
 
     .nav-links a.active::after {
@@ -78,10 +82,10 @@
       left: 0;
       bottom: 0;
       width: 100%;
-      height: 2.5px;
-      background: linear-gradient(90deg, var(--orange-bright), var(--gold-accent));
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange-primary), var(--orange-deep));
       border-radius: 2px;
-      box-shadow: 0 0 10px rgba(255, 107, 0, 0.6);
+      box-shadow: 0 2px 8px rgba(255, 107, 0, 0.35);
     }
 
     /* Main Container */
@@ -96,15 +100,18 @@
 
     /* 1. Founder Profile Hero with Portrait Upload Frame & 3D Crest */
     .founder-hero {
-      background: radial-gradient(circle at 82% 25%, #26160a 0%, var(--bg-surface) 72%);
-      border: 1px solid var(--border-orange);
+      background: linear-gradient(135deg, #fffaf5 0%, #ffffff 72%);
+      border: 1.5px solid var(--orange-border);
+      border-top: 5px solid var(--orange-primary);
       border-radius: 22px;
       padding: 2.85rem 2.6rem;
       display: grid;
       grid-template-columns: 230px 1.4fr 180px;
       align-items: center;
       gap: 2.2rem;
-      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.78);
+      box-shadow:
+        0 20px 48px rgba(15, 15, 18, 0.07),
+        0 4px 16px rgba(255, 107, 0, 0.06);
       position: relative;
       overflow: hidden;
     }
@@ -114,9 +121,9 @@
       width: 220px;
       height: 255px;
       border-radius: 18px;
-      background-color: #0b0b0e;
-      border: 2px dashed rgba(255, 107, 0, 0.48);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 24px rgba(255, 107, 0, 0.14);
+      background-color: var(--bg-soft-tint);
+      border: 2px dashed rgba(255, 107, 0, 0.52);
+      box-shadow: 0 12px 28px rgba(15, 15, 18, 0.08);
       overflow: hidden;
       position: relative;
       display: flex;
@@ -137,47 +144,34 @@
       opacity: 0;
     }
 
-    .hero-eyebrow {
-      display: inline-block;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold-accent);
-      background: rgba(255, 107, 0, 0.12);
-      border: 1px solid var(--border-orange);
-      padding: 0.34rem 0.92rem;
-      border-radius: 999px;
-      margin-bottom: 0.85rem;
-    }
-
     .founder-name {
       font-family: 'Cinzel', serif;
       font-size: clamp(1.65rem, 3vw, 2.35rem);
       font-weight: 800;
       letter-spacing: 0.06em;
-      color: var(--orange-bright);
+      color: var(--orange-primary);
       line-height: 1.2;
-      margin-bottom: 0.45rem;
-      text-shadow: 0 2px 18px rgba(255, 107, 0, 0.25);
+      margin-bottom: 0.65rem;
     }
 
     .founder-creds {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--gold-accent);
-      letter-spacing: 0.03em;
-      margin-bottom: 0.95rem;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--black-ink);
+      letter-spacing: 0.02em;
+      line-height: 1.65;
+      margin-bottom: 1rem;
     }
 
     .founder-bio {
-      color: var(--text-muted);
+      color: var(--black-body);
       font-size: 0.98rem;
       line-height: 1.8;
     }
 
     .founder-bio strong {
-      color: #ffffff;
+      color: var(--orange-primary);
+      font-weight: 700;
     }
 
     /* 3D Rotating Crest Prism */
@@ -212,28 +206,30 @@
       position: absolute;
       width: 104px;
       height: 104px;
-      border: 1.5px solid var(--orange-bright);
-      background: linear-gradient(135deg, rgba(255, 107, 0, 0.2), rgba(245, 158, 11, 0.07));
-      box-shadow: inset 0 0 18px rgba(255, 107, 0, 0.24);
+      border: 2px solid var(--orange-primary);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 244, 234, 0.94));
+      box-shadow:
+        inset 0 0 16px rgba(255, 107, 0, 0.14),
+        0 6px 18px rgba(15, 15, 18, 0.08);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       padding: 0.4rem;
-      backdrop-filter: blur(4px);
     }
 
     .prism-face span {
       font-family: 'Cinzel', serif;
       font-size: 0.78rem;
       font-weight: 800;
-      color: var(--orange-glow);
+      color: var(--orange-primary);
     }
 
     .prism-face small {
-      font-size: 0.6rem;
-      color: var(--text-muted);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--black-ink);
       margin-top: 2px;
     }
 
@@ -252,34 +248,35 @@
     }
 
     .kpi-card {
-      background: linear-gradient(155deg, #18181e 0%, #101014 100%);
-      border: 1px solid var(--border-orange);
+      background-color: var(--bg-white);
+      border: 1.5px solid var(--orange-border);
+      border-bottom: 3.5px solid var(--orange-primary);
       border-radius: 18px;
       padding: 1.65rem 1.35rem;
       text-align: center;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 12px 28px rgba(15, 15, 18, 0.05);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .kpi-card:hover {
       transform: translateY(-5px);
-      border-color: var(--orange-bright);
+      border-color: var(--orange-primary);
+      box-shadow: 0 18px 36px rgba(15, 15, 18, 0.09), 0 0 20px rgba(255, 107, 0, 0.1);
     }
 
     .kpi-number {
       font-family: 'Cinzel', serif;
       font-size: 2rem;
       font-weight: 800;
-      color: var(--orange-bright);
-      text-shadow: 0 2px 16px rgba(255, 107, 0, 0.28);
+      color: var(--orange-primary);
       line-height: 1.15;
       margin-bottom: 0.35rem;
     }
 
     .kpi-label {
       font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-weight: 700;
+      color: var(--black-ink);
     }
 
     /* Section Header Bar */
@@ -289,7 +286,7 @@
       justify-content: space-between;
       gap: 1rem;
       padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border-orange);
+      border-bottom: 2px solid var(--orange-primary);
       margin-bottom: 1.85rem;
     }
 
@@ -298,18 +295,18 @@
       font-size: clamp(1.3rem, 2.5vw, 1.65rem);
       font-weight: 800;
       letter-spacing: 0.09em;
-      color: var(--orange-bright);
+      color: var(--orange-primary);
     }
 
     .section-badge {
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.76rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--gold-accent);
-      background: rgba(255, 107, 0, 0.1);
-      border: 1px solid var(--border-orange);
-      padding: 0.35rem 0.9rem;
+      color: var(--black-ink);
+      background-color: var(--bg-soft-tint);
+      border: 1.5px solid var(--orange-primary);
+      padding: 0.38rem 0.95rem;
       border-radius: 999px;
     }
 
@@ -329,20 +326,21 @@
       left: 7px;
       top: 8px;
       bottom: 8px;
-      width: 2.5px;
-      background: linear-gradient(180deg, var(--orange-bright), var(--gold-accent), rgba(255, 107, 0, 0.2));
-      box-shadow: 0 0 12px rgba(255, 107, 0, 0.45);
+      width: 3px;
+      background: linear-gradient(180deg, var(--orange-primary), var(--black-ink));
+      border-radius: 2px;
     }
 
     .timeline-card-3d {
-      background: linear-gradient(155deg, #18181e 0%, #0f0f13 100%);
-      border: 1px solid var(--border-orange);
+      background-color: var(--bg-white);
+      border: 1.5px solid var(--orange-border);
+      border-left: 4px solid var(--orange-primary);
       border-radius: 20px;
       padding: 1.85rem 2rem;
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.18s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 14px 34px rgba(15, 15, 18, 0.06);
       --mouse-x: 50%;
       --mouse-y: 50%;
     }
@@ -350,14 +348,14 @@
     .timeline-card-3d::before {
       content: '';
       position: absolute;
-      left: -2.2rem;
+      left: -2.42rem;
       top: 2rem;
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background-color: var(--orange-bright);
-      border: 3px solid var(--bg-black);
-      box-shadow: 0 0 16px var(--orange-bright);
+      background-color: var(--orange-primary);
+      border: 3px solid var(--bg-white);
+      box-shadow: 0 0 0 2px var(--orange-primary);
     }
 
     .timeline-card-3d::after {
@@ -367,7 +365,7 @@
       border-radius: 20px;
       background: radial-gradient(
         480px circle at var(--mouse-x) var(--mouse-y),
-        rgba(255, 107, 0, 0.13),
+        rgba(255, 107, 0, 0.08),
         transparent 65%
       );
       pointer-events: none;
@@ -380,8 +378,8 @@
     }
 
     .timeline-card-3d:hover {
-      border-color: var(--orange-bright);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.85), 0 0 28px rgba(255, 107, 0, 0.16);
+      border-color: var(--orange-primary);
+      box-shadow: 0 20px 44px rgba(15, 15, 18, 0.1), 0 0 22px rgba(255, 107, 0, 0.1);
     }
 
     .tl-top {
@@ -395,40 +393,41 @@
     }
 
     .tl-tenure {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #ffffff;
-      background: linear-gradient(135deg, var(--orange-bright), #d95300);
-      padding: 0.3rem 0.85rem;
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-deep));
+      padding: 0.32rem 0.9rem;
       border-radius: 999px;
     }
 
     .tl-org {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      color: var(--gold-accent);
+      color: var(--black-ink);
     }
 
     .tl-role {
       font-family: 'Cinzel', serif;
       font-size: 1.24rem;
-      font-weight: 700;
-      color: var(--orange-glow);
+      font-weight: 800;
+      color: var(--orange-primary);
       margin-bottom: 0.65rem;
       transform: translateZ(30px);
     }
 
     .tl-impact {
-      color: var(--text-muted);
+      color: var(--black-body);
       font-size: 0.96rem;
       line-height: 1.78;
       transform: translateZ(20px);
     }
 
     .tl-impact strong {
-      color: #ffffff;
+      color: var(--black-ink);
+      font-weight: 700;
     }
 
     /* 4. Honours, Trophies & Recognition (6 3D Cards with Blank Image Slots) */
@@ -440,14 +439,15 @@
     }
 
     .honour-card-3d {
-      background: linear-gradient(155deg, #18181e 0%, #0f0f13 100%);
-      border: 1px solid var(--border-orange);
+      background-color: var(--bg-white);
+      border: 1.5px solid var(--orange-border);
+      border-top: 4px solid var(--orange-primary);
       border-radius: 22px;
       padding: 1.75rem;
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.18s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 14px 36px rgba(15, 15, 18, 0.06);
       display: flex;
       flex-direction: column;
       gap: 1.15rem;
@@ -462,7 +462,7 @@
       border-radius: 22px;
       background: radial-gradient(
         450px circle at var(--mouse-x) var(--mouse-y),
-        rgba(255, 107, 0, 0.14),
+        rgba(255, 107, 0, 0.08),
         transparent 65%
       );
       pointer-events: none;
@@ -475,8 +475,8 @@
     }
 
     .honour-card-3d:hover {
-      border-color: var(--orange-bright);
-      box-shadow: 0 26px 55px rgba(0, 0, 0, 0.85), 0 0 28px rgba(255, 107, 0, 0.18);
+      border-color: var(--orange-primary);
+      box-shadow: 0 22px 46px rgba(15, 15, 18, 0.1), 0 0 22px rgba(255, 107, 0, 0.1);
     }
 
     /* Blank Image Upload Slot inside Honour Card */
@@ -484,8 +484,8 @@
       width: 100%;
       height: 220px;
       border-radius: 14px;
-      background-color: #0b0b0e;
-      border: 1.5px dashed rgba(255, 107, 0, 0.38);
+      background-color: var(--bg-soft-tint);
+      border: 1.5px dashed rgba(255, 107, 0, 0.45);
       overflow: hidden;
       position: relative;
       transform: translateZ(22px);
@@ -517,12 +517,11 @@
     .honour-tag {
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--orange-bright);
-      background: rgba(255, 107, 0, 0.12);
-      border: 1px solid rgba(255, 107, 0, 0.35);
-      padding: 0.28rem 0.78rem;
+      color: #ffffff;
+      background-color: var(--orange-primary);
+      padding: 0.3rem 0.85rem;
       border-radius: 999px;
     }
 
@@ -530,27 +529,33 @@
       font-family: 'Cinzel', serif;
       font-size: 1.15rem;
       font-weight: 800;
-      color: rgba(245, 158, 11, 0.65);
+      color: var(--black-ink);
     }
 
     .honour-title {
       font-family: 'Cinzel', serif;
       font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--orange-glow);
+      font-weight: 800;
+      color: var(--orange-primary);
       line-height: 1.38;
       transform: translateZ(32px);
     }
 
     .honour-desc {
-      color: var(--text-muted);
+      color: var(--black-body);
       font-size: 0.94rem;
       line-height: 1.75;
       transform: translateZ(22px);
     }
 
     .honour-desc strong {
-      color: #ffffff;
+      color: var(--black-ink);
+      font-weight: 700;
+    }
+
+    .honour-desc em {
+      color: var(--black-ink);
+      font-weight: 600;
     }
 
     /* Mobile & Tablet Responsive Design */
@@ -602,7 +607,7 @@
       }
 
       .timeline-card-3d::before {
-        left: -1.65rem;
+        left: -1.87rem;
       }
     }
   </style>
@@ -631,7 +636,7 @@
 
       <div>
         <h1 class="founder-name">SANJEEV K. BHATNAGAR</h1>
-        <p class="founder-creds">&bull;Founder &amp; Principal Consultant <br> &bull; B.Sc. Medical <br>&bull;PG Diploma in Marketing &amp; <br>&bull;Sales Management</p>
+        <p class="founder-creds">&bull; Founder &amp; Principal Consultant <br> &bull; B.Sc. Medical <br>&bull; PG Diploma in Marketing &amp; <br>&bull; Sales Management</p>
         <p class="founder-bio">
           Establishing institutional credibility through <strong>41+ years</strong> of progressive career milestones, national healthcare policy contributions, field innovations, and corporate honours across India&rsquo;s pharmaceutical, diagnostics, and Rare Disease ecosystems.
         </p>
@@ -695,8 +700,8 @@
       </div>
 
       <div class="timeline-container">
-      
-      <!-- Milestone 5 -->
+
+        <!-- Milestone 5 -->
         <article class="timeline-card-3d tilt-card">
           <div class="tl-top">
             <span class="tl-tenure">1984 &ndash; 1991</span>
@@ -708,7 +713,7 @@
           </p>
         </article>
 
-  <!-- Milestone 4 -->
+        <!-- Milestone 4 -->
         <article class="timeline-card-3d tilt-card">
           <div class="tl-top">
             <span class="tl-tenure">1991 &ndash; 2004</span>
@@ -719,7 +724,7 @@
             Spearheaded North India <strong>Lantus launch</strong>, HbA1c awareness campaigns with <strong>SRL Ranbaxy</strong>, and <strong>FREEDOM Meets</strong>; transitioned across 7 divisions with <strong>&gt;100% annual target achievement</strong> every Area Manager year.
           </p>
         </article>
-        
+
         <!-- Milestone 3 -->
         <article class="timeline-card-3d tilt-card">
           <div class="tl-top">
@@ -731,7 +736,7 @@
             Led North India CNS and UP/Uttarakhand Primary Care territories with consistent year-on-year growth; led a <strong>14-member regional team</strong> to full incentive achievement.
           </p>
         </article>
-        
+
         <!-- Milestone 2 -->
         <article class="timeline-card-3d tilt-card">
           <div class="tl-top">
@@ -744,7 +749,7 @@
           </p>
         </article>
 
-         <!-- Milestone 1 -->
+        <!-- Milestone 1 -->
         <article class="timeline-card-3d tilt-card">
           <div class="tl-top">
             <span class="tl-tenure">Mar 2025 &ndash; Present</span>
@@ -863,30 +868,33 @@
   </main>
 
   <script>
-    // 1. Live 3D Tilt & Radial Glow Physics
+    // 1. Live 3D Tilt & Radial Glow Physics (Disabled on touch devices for smooth mobile scrolling)
     const tiltCards = document.querySelectorAll('.tilt-card');
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
 
-    tiltCards.forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+    if (!isTouchDevice) {
+      tiltCards.forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
 
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
 
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -5;
-        const rotateY = ((x - centerX) / centerX) * 5;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -5;
+          const rotateY = ((x - centerX) / centerX) * 5;
 
-        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+          card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
       });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
-      });
-    });
+    }
 
     // 2. Live Animated KPI Counters on Scroll
     const kpiNumbers = document.querySelectorAll('.kpi-number');
