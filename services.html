@@ -26,12 +26,17 @@
       box-sizing: border-box;
     }
 
+    html,
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-white);
       color: var(--black-ink);
       line-height: 1.65;
-      overflow-x: hidden;
       background-image:
         radial-gradient(circle at 12% 10%, rgba(255, 107, 0, 0.045) 0%, transparent 42%),
         radial-gradient(circle at 88% 70%, rgba(255, 107, 0, 0.04) 0%, transparent 45%);
@@ -90,6 +95,7 @@
 
     /* Main Container */
     .main-wrapper {
+      width: 100%;
       max-width: 1160px;
       margin: 2.2rem auto 4.5rem;
       padding: 0 5%;
@@ -100,6 +106,7 @@
 
     /* 1. 3D Hero Section */
     .services-hero {
+      width: 100%;
       background: linear-gradient(135deg, #fffaf5 0%, #ffffff 72%);
       border: 1.5px solid var(--orange-border);
       border-top: 5px solid var(--orange-primary);
@@ -261,13 +268,18 @@
 
     /* 2. 3D Tilt Service Practice Cards */
     .services-3d-grid {
+      width: 100%;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2rem;
       perspective: 1400px;
+      align-items: stretch;
     }
 
     .service-card-3d {
+      width: 100%;
+      min-width: 0;
+      height: 100%;
       background-color: var(--bg-white);
       border: 1.5px solid var(--orange-border);
       border-top: 4px solid var(--orange-primary);
@@ -320,6 +332,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .service-img-slot img {
@@ -393,6 +406,7 @@
 
     /* 3. Interactive 3D Channel Flip Matrix */
     .channel-3d-section {
+      width: 100%;
       background-color: var(--bg-white);
       border: 1.5px solid var(--orange-border);
       border-radius: 22px;
@@ -430,12 +444,14 @@
 
     .channel-3d-viewport {
       perspective: 1200px;
+      width: 100%;
     }
 
     .channel-panel {
       display: none;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1.15rem;
+      align-items: stretch;
       animation: flipIn3D 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -455,6 +471,9 @@
     }
 
     .channel-chip-card {
+      width: 100%;
+      min-width: 0;
+      height: 100%;
       background-color: var(--bg-soft-tint);
       border: 1.5px solid var(--orange-border);
       border-left: 4px solid var(--orange-primary);
@@ -548,7 +567,9 @@
     }
 
     .form-control {
+      display: block;
       width: 100%;
+      min-width: 0;
       max-width: 100%;
       background-color: var(--bg-surface);
       border: 1.5px solid rgba(255, 107, 0, 0.34);
@@ -574,6 +595,7 @@
 
     input[type="datetime-local"].form-control {
       color-scheme: light;
+      min-height: 48px;
     }
 
     .form-control:focus {
@@ -602,6 +624,7 @@
     .mode-option {
       position: relative;
       min-width: 0;
+      width: 100%;
     }
 
     .mode-option input {
@@ -615,6 +638,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
+      width: 100%;
       min-height: 46px;
       padding: 0.65rem 0.5rem;
       border-radius: 12px;
@@ -734,10 +758,11 @@
 
       .services-3d-grid {
         grid-template-columns: 1fr;
+        gap: 1.5rem;
       }
 
       .channel-panel {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .booking-form {
@@ -761,13 +786,57 @@
 
       .main-wrapper {
         margin: 1.4rem auto 3rem;
-        gap: 2rem;
+        padding: 0 4%;
+        gap: 1.75rem;
+      }
+
+      .services-hero {
+        padding: 1.75rem 1.2rem;
+        border-radius: 18px;
+        gap: 1.5rem;
+      }
+
+      .hero-title {
+        font-size: 1.48rem;
+        line-height: 1.28;
+      }
+
+      .hero-subtitle {
+        font-size: 0.94rem;
+      }
+
+      .hero-pillars-list li {
+        font-size: 0.92rem;
+      }
+
+      .stage-3d {
+        width: 165px;
+        height: 165px;
       }
 
       .section-header-wrap {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.5rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .service-card-3d {
+        padding: 1.35rem 1.2rem;
+        border-radius: 18px;
+        gap: 1rem;
+      }
+
+      .service-img-slot {
+        height: 175px;
+      }
+
+      .service-title {
+        font-size: 1.18rem;
+      }
+
+      .deliverable-list li {
+        font-size: 0.9rem;
       }
 
       .channel-3d-section,
@@ -776,8 +845,23 @@
         border-radius: 18px;
       }
 
+      .channel-controls {
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .channel-tab {
+        width: 100%;
+        text-align: center;
+      }
+
       .channel-panel {
         grid-template-columns: 1fr;
+        gap: 0.95rem;
+      }
+
+      .channel-chip-card {
+        padding: 1.15rem 1.1rem;
       }
 
       .mode-selector {
@@ -889,7 +973,7 @@
         <!-- Practice Area 2 -->
         <article class="service-card-3d tilt-card">
           <div class="service-img-slot">
-            <img src="images/services/12.webp" alt="" onerror="this.style.display='none'" />
+            <img src="images/services/13.webp" alt="" onerror="this.style.display='none'" />
           </div>
           <div class="card-top-meta">
             <span class="pillar-pill">Practice Pillar 02</span>
@@ -898,21 +982,21 @@
           <ul class="deliverable-list">
             <li>Dedicated Key Account Management for Specialized / Rare Disease treatment centres, CoEs, and tertiary hospitals.</li>
             <li><strong>Conventional Institutional Channels:</strong> Rate contracts, price agreements, and formulary inclusion with CGHS, Armed Forces, Railways, ESIC, States and PSUs.</li>
-            <li><strong>Unconventional Institutional Channels:</strong> Opening unprecedented reimbursement access across CAPF (Paramilitary),State Police &amp; other government Departments.</li>
+            <li><strong>Unconventional Institutional Channels:</strong> Opening unprecedented reimbursement access across CAPF (Paramilitary), State Police &amp; other government Departments.</li>
           </ul>
-        </article> 
+        </article>
 
         <!-- Practice Area 3 -->
         <article class="service-card-3d tilt-card">
           <div class="service-img-slot">
-            <img src="images/services/13.webp" alt="" onerror="this.style.display='none'" />
+            <img src="images/services/14.webp" alt="" onerror="this.style.display='none'" />
           </div>
           <div class="card-top-meta">
             <span class="pillar-pill">Practice Pillar 03</span>
           </div>
           <h3 class="service-title">Sales Team Management &amp; Training</h3>
           <ul class="deliverable-list">
-            <li>Field Force training - Product understanding, Promo Tools Handling, In-Chamber Efficiency. </li>
+            <li>Field Force training - Product understanding, Promo Tools Handling, In-Chamber Efficiency.</li>
             <li>Key Account understanding / management.</li>
             <li>PPP (physician Partnership Program), KOL (Key Opinion Leaders) development.</li>
           </ul>
@@ -921,7 +1005,7 @@
         <!-- Practice Area 4 -->
         <article class="service-card-3d tilt-card">
           <div class="service-img-slot">
-            <img src="images/services/14.webp" alt="" onerror="this.style.display='none'" />
+            <img src="images/services/12.webp" alt="" onerror="this.style.display='none'" />
           </div>
           <div class="card-top-meta">
             <span class="pillar-pill">Practice Pillar 04</span>
@@ -929,7 +1013,7 @@
           <h3 class="service-title">Patient Advocacy &amp; Stakeholder Liaison</h3>
           <ul class="deliverable-list">
             <li>Strategic partnership building with leading Patient Advocacy Groups.</li>
-            <li> <strong>Public health awareness campaigns, diagnostic camp partnerships, and ethical multi-stakeholder policy representation.</strong></li>
+            <li><strong>Public health awareness campaigns, diagnostic camp partnerships, and ethical multi-stakeholder policy representation.</strong></li>
           </ul>
         </article>
 
