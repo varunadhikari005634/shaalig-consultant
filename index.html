@@ -27,12 +27,18 @@
       box-sizing: border-box;
     }
 
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--bg-white);
       color: var(--black-ink);
       line-height: 1.65;
-      overflow-x: hidden;
       background-image:
         radial-gradient(circle at 12% 10%, rgba(255, 107, 0, 0.045) 0%, transparent 42%),
         radial-gradient(circle at 88% 70%, rgba(255, 107, 0, 0.04) 0%, transparent 45%);
@@ -91,6 +97,7 @@
 
     /* Main Container */
     .main-wrapper {
+      width: 100%;
       max-width: 1160px;
       margin: 2.2rem auto 4.5rem;
       padding: 0 5%;
@@ -100,8 +107,14 @@
       perspective: 1600px;
     }
 
+    .main-wrapper > section {
+      width: 100%;
+      position: relative;
+    }
+
     /* 1. Top Centered 3D Brand Showcase Box */
     .brand-banner-card {
+      width: 100%;
       background: linear-gradient(180deg, #fffaf5 0%, #ffffff 78%);
       border: 1.5px solid var(--orange-border);
       border-top: 5px solid var(--orange-primary);
@@ -241,13 +254,17 @@
 
     /* 1.5 Live 3D Impact Counters Strip */
     .metrics-3d-grid {
+      width: 100%;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1.35rem;
       perspective: 1200px;
+      align-items: stretch;
     }
 
     .metric-3d-card {
+      width: 100%;
+      min-width: 0;
       background-color: var(--bg-white);
       border: 1.5px solid var(--orange-border);
       border-bottom: 3.5px solid var(--orange-primary);
@@ -257,6 +274,9 @@
       box-shadow: 0 12px 28px rgba(15, 15, 18, 0.05);
       transform-style: preserve-3d;
       transition: transform 0.2s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .metric-3d-card:hover {
@@ -283,6 +303,7 @@
 
     /* Shared Section Header Style */
     .content-section {
+      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 1.45rem;
@@ -319,6 +340,7 @@
 
     /* 2. 3D Consultancy Note Box */
     .note-box-card {
+      width: 100%;
       background-color: var(--bg-white);
       border: 1.5px solid var(--orange-border);
       border-radius: 22px;
@@ -391,13 +413,17 @@
 
     /* 3. Founding Heritage ("What We Did Previously") - 4 Interactive 3D Floating Boxes */
     .heritage-grid {
+      width: 100%;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.75rem;
       perspective: 1400px;
+      align-items: stretch;
     }
 
     .floating-box {
+      width: 100%;
+      min-width: 0;
       background-color: var(--bg-white);
       border: 1.5px solid var(--orange-border);
       border-radius: 22px;
@@ -523,13 +549,17 @@
 
     /* 4. Portal Content Grid (4 3D Strategic Pillar Cards) */
     .portal-grid {
+      width: 100%;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1.65rem;
       perspective: 1400px;
+      align-items: stretch;
     }
 
     .pillar-card {
+      width: 100%;
+      min-width: 0;
       background-color: var(--bg-white);
       border: 1.5px solid var(--orange-border);
       border-radius: 20px;
@@ -730,8 +760,37 @@
 
     /* Mobile & Tablet Responsive Rules */
     @media (max-width: 900px) {
+      .main-wrapper,
+      .metrics-3d-grid,
+      .heritage-grid,
+      .portal-grid {
+        perspective: none;
+      }
+
+      /* Flatten 3D perspective on mobile/tablet so boxes stay strictly aligned */
+      .brand-banner-card,
+      .logo-3d-stage,
+      .banner-title,
+      .banner-tagline,
+      .metric-3d-card,
+      .metric-val,
+      .metric-lbl,
+      .note-box-card,
+      .note-text,
+      .floating-box,
+      .fb-header,
+      .fb-title,
+      .fb-body,
+      .pill-group,
+      .pillar-card,
+      .pillar-top,
+      .pillar-desc {
+        transform-style: flat !important;
+        transform: none !important;
+      }
+
       .metrics-3d-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -743,7 +802,7 @@
       .nav-links {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 1.25rem;
+        gap: 1.2rem;
       }
 
       .nav-links a {
@@ -752,16 +811,19 @@
 
       .main-wrapper {
         margin: 1.4rem auto 2.8rem;
-        gap: 1.95rem;
+        padding: 0 4%;
+        gap: 1.85rem;
       }
 
       .brand-banner-card {
         padding: 2.1rem 1.2rem;
+        border-radius: 18px;
       }
 
       .logo-3d-stage {
         width: 168px;
         height: 168px;
+        margin-bottom: 1.15rem;
       }
 
       .orbit-ring.outer {
@@ -779,6 +841,28 @@
         height: 128px;
       }
 
+      .banner-title {
+        font-size: 1.55rem;
+        letter-spacing: 0.08em;
+      }
+
+      .banner-tagline {
+        font-size: 1rem;
+      }
+
+      .metric-3d-card {
+        padding: 1.25rem 1rem;
+        border-radius: 16px;
+      }
+
+      .metric-val {
+        font-size: 1.45rem;
+      }
+
+      .metric-lbl {
+        font-size: 0.82rem;
+      }
+
       .section-header-wrap {
         flex-direction: column;
         align-items: flex-start;
@@ -786,12 +870,13 @@
       }
 
       .note-box-card {
-        padding: 1.65rem 1.35rem;
+        padding: 1.55rem 1.25rem;
+        border-radius: 18px;
       }
 
       .note-text {
-        font-size: 0.95rem;
-        line-height: 1.78;
+        font-size: 0.94rem;
+        line-height: 1.75;
       }
 
       .heritage-grid,
@@ -802,21 +887,40 @@
 
       .floating-box,
       .pillar-card {
-        padding: 1.6rem 1.35rem;
+        padding: 1.5rem 1.25rem;
+        border-radius: 18px;
+      }
+
+      .fb-header {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      .fb-title,
+      .pillar-title {
+        font-size: 1.12rem;
+      }
+
+      .fb-body,
+      .pillar-desc {
+        font-size: 0.92rem;
+        line-height: 1.72;
       }
 
       .landscape-slider-card {
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 16 / 10.5;
         border-radius: 16px;
       }
 
       .slide-caption {
-        font-size: 0.82rem;
-        padding: 0.85rem 1rem;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        padding: 0.75rem 0.95rem;
         padding-right: 4.5rem;
       }
 
       .slider-btn {
+        top: 40%;
         width: 34px;
         height: 34px;
         font-size: 1.05rem;
@@ -826,14 +930,25 @@
       .slider-btn.next { right: 10px; }
 
       .slider-dots {
-        bottom: 13px;
-        right: 14px;
+        bottom: 12px;
+        right: 12px;
+        gap: 5px;
+      }
+
+      .dot {
+        width: 7px;
+        height: 7px;
+      }
+
+      .dot.active {
+        width: 18px;
       }
     }
 
     @media (max-width: 460px) {
       .metrics-3d-grid {
         grid-template-columns: 1fr;
+        gap: 0.95rem;
       }
     }
   </style>
@@ -863,7 +978,7 @@
         </div>
       </div>
       <h1 class="banner-title">SHAALIG CONSULTANTS</h1>
-      <p class="banner-tagline">&ldquo;Strategic Pharmaceutical Solutions &amp; Hope for Rare Disease Patients &rdquo;</p>
+      <p class="banner-tagline">&ldquo;Strategic Pharmaceutical Solutions &amp; Hope for Rare Disease Patients&rdquo;</p>
     </section>
 
     <!-- 1.5 Live Animated 3D Impact Metrics Bar -->
@@ -874,10 +989,10 @@
       </div>
       <div class="metric-3d-card tilt-card">
         <div class="metric-val" data-target="2012" data-prefix="Since ">0</div>
-        <div class="metric-lbl">"Hope for Rare Disease Patients"</div>
+        <div class="metric-lbl">&ldquo;Hope for Rare Disease Patients&rdquo;</div>
       </div>
       <div class="metric-3d-card tilt-card">
-        <div class="metric-val" data-target="5" data-suffix=" Therapy Areas &amp Diagnostics">0</div>
+        <div class="metric-val" data-target="5" data-suffix=" Therapy Areas &amp; Diagnostics">0</div>
         <div class="metric-lbl">Healthcare Leadership Roles</div>
       </div>
       <div class="metric-3d-card tilt-card">
@@ -901,7 +1016,7 @@
           Built on decades of strategic industry expertise and an unwavering commitment to healthcare excellence, Shaalig Consultants aims to bridge the gap between pharmaceutical innovation, healthcare delivery, and patient access.
         </p>
         <p class="note-text">
-          Our expertise encompasses enabling patient access across <strong>Rare Diseases, Neuropsychiatry, Diabetes, Critical Care, and Primary Care </strong>along with <strong>diagnostics Sales Promotion</strong>. While simultaneously equipping pharmaceutical sales teams with enhanced in-chamber efficiency, effective engagement strategies, and the capabilities required to deliver desired business outcomes.
+          Our expertise encompasses enabling patient access across <strong>Rare Diseases, Neuropsychiatry, Diabetes, Critical Care, and Primary Care</strong> along with <strong>diagnostics Sales Promotion</strong>. While simultaneously equipping pharmaceutical sales teams with enhanced in-chamber efficiency, effective engagement strategies, and the capabilities required to deliver desired business outcomes.
         </p>
         <p class="note-text">
           Guided by our core ethos, <em>&ldquo;<strong>HOPE for Rare Disease Patients</strong>&rdquo;</em> &amp; <strong>Strategic Pharmaceutical Solutions</strong>, we empower pharmaceutical innovators, healthcare institutions, Centres of Excellence (CoEs), and patient advocacy ecosystems through specialized Rare Disease Market Access, CARES Account Management, and Field Force Excellence.
@@ -962,9 +1077,10 @@
           <h3 class="fb-title">LSDs Market Access in CARES Accounts - COEs (NPRD Policy)</h3>
           <p class="fb-body">
             Specifically since <strong>2012</strong> in the Rare Disease domain, this foundational work pioneered India&rsquo;s most complex institutional access pathways for <strong>LSDs.</strong> In CARES Segment &amp; COEs across the country.
+          </p>
           <div class="pill-group">
             <span class="info-pill">Lysosomal Storage Disorders (LSDs)</span>
-            <span class="info-pill">National Policy For Rare Diseases &amp; Centre Of Excellence (NPRD &amp; COEs) </span>
+            <span class="info-pill">National Policy For Rare Diseases &amp; Centre Of Excellence (NPRD &amp; COEs)</span>
           </div>
         </article>
 
@@ -1016,7 +1132,7 @@
             <h3 class="pillar-title">Policy &amp; CoE Alignment</h3>
           </div>
           <p class="pillar-desc">
-            Facilitate seamless collaboration between pharma innovators, Centres of Excellence (CoEs) under NPRD, and Patient Advocacy Groups (LSDSS, ORDI, RDIF). Active participation in RD Awareness program &amp; RDD (Rare Disease Day) commemorations. 
+            Facilitate seamless collaboration between pharma innovators, Centres of Excellence (CoEs) under NPRD, and Patient Advocacy Groups (LSDSS, ORDI, RDIF). Active participation in RD Awareness program &amp; RDD (Rare Disease Day) commemorations.
           </p>
         </article>
 
@@ -1027,7 +1143,8 @@
             <h3 class="pillar-title">Institutional Expansion</h3>
           </div>
           <p class="pillar-desc">
-            Unlock non-traditional reimbursement channels&mdash; including CAPF(Central Armed Police Force), Six States Police Department,few Other Govt Departments and PSUs for ERTs of LSDs.
+            Unlock non-traditional reimbursement channels&mdash; including CAPF(Central Armed Police Force), Six States Police Department, few Other Govt Departments and PSUs for ERTs of LSDs.
+          </p>
         </article>
 
         <!-- Box 4: Capability Building -->
@@ -1073,33 +1190,37 @@
   </main>
 
   <script>
-    // 1. Live 3D Perspective Tilt & Spotlight Glow Physics
+    // 1. Live 3D Perspective Tilt & Spotlight Glow Physics (Desktop mouse only)
     const tiltCards = document.querySelectorAll('.tilt-card');
+    const isDesktopMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    tiltCards.forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+    if (isDesktopMouse) {
+      tiltCards.forEach(card => {
+        card.addEventListener('mousemove', e => {
+          if (window.innerWidth <= 900) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
 
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
 
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-        const isLargeBanner = card.classList.contains('brand-banner-card') || card.classList.contains('note-box-card');
-        const intensity = isLargeBanner ? 2.5 : 5.5;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const isLargeBanner = card.classList.contains('brand-banner-card') || card.classList.contains('note-box-card');
+          const intensity = isLargeBanner ? 2.5 : 5.5;
 
-        const rotateX = ((y - centerY) / centerY) * -intensity;
-        const rotateY = ((x - centerX) / centerX) * intensity;
+          const rotateX = ((y - centerY) / centerY) * -intensity;
+          const rotateY = ((x - centerX) / centerX) * intensity;
 
-        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+          card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
       });
-
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'rotateX(0deg) rotateY(0deg) translateY(0px)';
-      });
-    });
+    }
 
     // 2. Animated Impact Metrics Counter
     const metricVals = document.querySelectorAll('.metric-val');
