@@ -129,7 +129,6 @@
       overflow: hidden;
     }
 
-    /* Blank Founder Portrait Upload Slot */
     .founder-photo-slot {
       width: 220px;
       height: 255px;
@@ -506,7 +505,287 @@
       font-weight: 700;
     }
 
-    /* 4. Honours, Trophies & Recognition (8 3D Cards with Blank Image Slots) */
+    /* 4. Interactive Trophy Cabinet Showcase Card (Click-to-Zoom) */
+    .cabinet-showcase-card {
+      width: 100%;
+      background: linear-gradient(135deg, #fffaf5 0%, #ffffff 78%);
+      border: 1.5px solid var(--orange-border);
+      border-top: 5px solid var(--orange-primary);
+      border-radius: 22px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 2.2rem;
+      box-shadow:
+        0 18px 44px rgba(15, 15, 18, 0.08),
+        0 4px 16px rgba(255, 107, 0, 0.07);
+      position: relative;
+    }
+
+    .cabinet-media-box {
+      width: 100%;
+      border-radius: 16px;
+      background: #1a120b;
+      border: 2px solid var(--orange-primary);
+      overflow: hidden;
+      position: relative;
+      cursor: zoom-in;
+      box-shadow: 0 14px 32px rgba(15, 15, 18, 0.18);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cabinet-media-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(255, 107, 0, 0.22);
+    }
+
+    .cabinet-media-box img {
+      width: 100%;
+      max-height: 440px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      background-color: #1a120b;
+    }
+
+    .zoom-hint-pill {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(15, 15, 18, 0.88);
+      color: #ffffff;
+      border: 1.5px solid var(--orange-primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+    .zoom-hint-pill span {
+      color: var(--orange-primary);
+      font-size: 0.95rem;
+    }
+
+    .cabinet-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.95rem;
+      min-width: 0;
+    }
+
+    .cabinet-kicker {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-deep));
+      padding: 0.34rem 0.95rem;
+      border-radius: 999px;
+    }
+
+    .cabinet-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.32rem, 2.3vw, 1.72rem);
+      font-weight: 800;
+      color: var(--orange-primary);
+      line-height: 1.3;
+    }
+
+    .cabinet-desc {
+      font-size: 0.96rem;
+      color: var(--black-body);
+      line-height: 1.78;
+    }
+
+    .cabinet-desc strong {
+      color: var(--black-ink);
+      font-weight: 700;
+    }
+
+    .cabinet-highlights {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .cabinet-highlights li {
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--black-ink);
+      background-color: var(--bg-soft-tint);
+      border: 1px solid var(--orange-border);
+      padding: 0.32rem 0.78rem;
+      border-radius: 8px;
+    }
+
+    .inspect-cabinet-btn {
+      margin-top: 0.35rem;
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-deep));
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.85rem 1.75rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 8px 20px rgba(255, 107, 0, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .inspect-cabinet-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(255, 107, 0, 0.38);
+    }
+
+    /* Full-Screen Click-to-Zoom Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: rgba(10, 10, 13, 0.95);
+      backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lightbox-toolbar {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10001;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: rgba(24, 24, 29, 0.92);
+      border: 1.5px solid var(--orange-primary);
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    .lb-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 107, 0, 0.45);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .lb-btn:hover,
+    .lb-btn.active {
+      background: var(--orange-primary);
+      border-color: var(--orange-primary);
+      color: #ffffff;
+    }
+
+    .lb-close-btn {
+      background: var(--orange-primary);
+      border: none;
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lightbox-viewport {
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 3.5rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .lightbox-viewport img {
+      max-width: 94vw;
+      max-height: 84vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 2px solid var(--orange-primary);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      cursor: zoom-in;
+      transition: transform 0.25s ease;
+      transform-origin: center center;
+    }
+
+    .lightbox-viewport.zoomed {
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .lightbox-viewport.zoomed img {
+      max-width: none;
+      max-height: none;
+      width: 175%;
+      cursor: zoom-out;
+      margin: auto;
+    }
+
+    .lightbox-caption {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 15, 18, 0.88);
+      color: #f5f5f7;
+      border: 1px solid rgba(255, 107, 0, 0.4);
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      max-width: 92vw;
+      z-index: 10001;
+      pointer-events: none;
+    }
+
+    /* 5. Honours, Trophies & Recognition (8 3D Cards with Blank Image Slots) */
     .honours-grid {
       width: 100%;
       display: grid;
@@ -560,7 +839,6 @@
       box-shadow: 0 22px 46px rgba(15, 15, 18, 0.1), 0 0 22px rgba(255, 107, 0, 0.1);
     }
 
-    /* Blank Image Upload Slot inside Honour Card */
     .honour-img-slot {
       width: 100%;
       height: 220px;
@@ -664,7 +942,12 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      /* Flatten 3D perspective on mobile/tablet so cards stay strictly aligned */
+      .cabinet-showcase-card {
+        grid-template-columns: 1fr;
+        padding: 1.65rem 1.35rem;
+        gap: 1.45rem;
+      }
+
       .timeline-container,
       .honours-grid {
         perspective: none;
@@ -791,6 +1074,31 @@
         font-size: 0.91rem;
       }
 
+      .cabinet-showcase-card {
+        padding: 1.3rem 1.1rem;
+        border-radius: 18px;
+      }
+
+      .cabinet-media-box img {
+        max-height: 320px;
+      }
+
+      .zoom-hint-pill {
+        font-size: 0.72rem;
+        padding: 0.38rem 0.78rem;
+        bottom: 10px;
+        right: 10px;
+      }
+
+      .inspect-cabinet-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .lightbox-viewport.zoomed img {
+        width: 240%;
+      }
+
       .honour-card-3d {
         padding: 1.35rem 1.15rem;
         border-radius: 18px;
@@ -832,7 +1140,6 @@
 
     <!-- 1. Founder Profile Hero with Blank Portrait Slot & 3D Crest -->
     <section class="founder-hero">
-      <!-- Blank Image Slot 1: Founder Portrait -->
       <div class="founder-photo-slot">
         <img src="founder-profile.webp" alt="Sanjeev K. Bhatnagar" onerror="this.style.display='none'" />
       </div>
@@ -978,10 +1285,36 @@
       </div>
     </section>
 
-    <!-- 4. Section 3.2: Honours, Trophies & Recognition (8 3D Cards with Blank Image Slots) -->
+    <!-- 4. Section 3.2: Honours, Trophies & Recognition + Interactive Trophy Cabinet Showcase -->
     <section>
       <div class="section-header-wrap">
         <h2 class="section-heading">HONOURS, TROPHIES &amp; RECOGNITION</h2>
+        <span class="section-badge">Interactive Trophy Cabinet</span>
+      </div>
+
+      <!-- Interactive Trophy Cabinet Showcase with Click-to-Zoom -->
+      <div class="cabinet-showcase-card">
+        <div class="cabinet-media-box" onclick="openCabinetModal()" role="button" tabindex="0" aria-label="Zoom into Trophy Cabinet" onkeydown="if(event.key==='Enter'||event.key===' ')openCabinetModal()">
+          <img src="images/achievements/combined.webp" alt="A Legacy of 41 Years &amp; An Unbreakable Spirit — Trophy Cabinet" />
+          <div class="zoom-hint-pill"><span>&#128269;</span> Tap to Zoom</div>
+        </div>
+
+        <div class="cabinet-info">
+          <span class="cabinet-kicker">The Complete Wall of Honour</span>
+          <h3 class="cabinet-title">A Legacy of 41 Years &amp; An Unbreakable Spirit</h3>
+          <p class="cabinet-desc">
+            A curated showcase of four decades of corporate trophies, institutional honours, and Rare Disease leadership citations—including <strong>30 &amp; 35 Years Gratitude Plaques</strong>, the <strong>SPC Entrepreneurialism &amp; Innovation Award (2023)</strong>, <strong>MD&rsquo;s Cup</strong>, <strong>Cup of Honour</strong>, and <strong>BSF Composite Hospital Award of Honour</strong>.
+          </p>
+          <ul class="cabinet-highlights">
+            <li>30 &amp; 35 Yrs Service Gratitude</li>
+            <li>SPC Innovation Award 2023</li>
+            <li>MD&rsquo;s Cup &amp; Cup of Honour</li>
+            <li>BSF &amp; Rare Disease Citations</li>
+          </ul>
+          <button type="button" class="inspect-cabinet-btn" onclick="openCabinetModal()">
+            &#128269; Inspect Full-Screen Cabinet
+          </button>
+        </div>
       </div>
 
       <div class="honours-grid">
@@ -1111,6 +1444,22 @@
 
   </main>
 
+  <!-- Full-Screen Click-to-Zoom Lightbox Modal -->
+  <div class="lightbox-modal" id="cabinetLightbox" onclick="handleBackdropClick(event)" role="dialog" aria-modal="true" aria-label="Full-Screen Trophy Cabinet">
+    <div class="lightbox-toolbar">
+      <button type="button" class="lb-btn" id="zoomToggleBtn" onclick="toggleCabinetZoom()">&#128269; Zoom In</button>
+      <button type="button" class="lb-close-btn" onclick="closeCabinetModal()" aria-label="Close Full-Screen View">&times;</button>
+    </div>
+
+    <div class="lightbox-viewport" id="lightboxViewport">
+      <img src="images/legacy-cabinet.webp" id="lightboxImg" alt="A Legacy of 41 Years &amp; An Unbreakable Spirit — Full Resolution" onclick="toggleCabinetZoom()" />
+    </div>
+
+    <div class="lightbox-caption">
+      Click or tap image to toggle zoom &bull; Scroll or swipe to inspect individual plaques
+    </div>
+  </div>
+
   <script>
     // 1. Live 3D Tilt & Radial Glow Physics (Only active on desktop mouse pointers)
     const tiltCards = document.querySelectorAll('.tilt-card');
@@ -1176,6 +1525,47 @@
 
     window.addEventListener('scroll', animateCounters);
     window.addEventListener('load', animateCounters);
+
+    // 3. Full-Screen Trophy Cabinet Lightbox & Zoom Controls
+    const cabinetLightbox = document.getElementById('cabinetLightbox');
+    const lightboxViewport = document.getElementById('lightboxViewport');
+    const zoomToggleBtn = document.getElementById('zoomToggleBtn');
+
+    function openCabinetModal() {
+      cabinetLightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      resetCabinetZoom();
+    }
+
+    function closeCabinetModal() {
+      cabinetLightbox.classList.remove('open');
+      document.body.style.overflow = '';
+      resetCabinetZoom();
+    }
+
+    function resetCabinetZoom() {
+      lightboxViewport.classList.remove('zoomed');
+      zoomToggleBtn.classList.remove('active');
+      zoomToggleBtn.innerHTML = '&#128269; Zoom In';
+    }
+
+    function toggleCabinetZoom() {
+      const isZoomed = lightboxViewport.classList.toggle('zoomed');
+      zoomToggleBtn.classList.toggle('active', isZoomed);
+      zoomToggleBtn.innerHTML = isZoomed ? '&#128270; Reset Zoom' : '&#128269; Zoom In';
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target === cabinetLightbox || e.target === lightboxViewport) {
+        closeCabinetModal();
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && cabinetLightbox.classList.contains('open')) {
+        closeCabinetModal();
+      }
+    });
   </script>
 
 </body>
