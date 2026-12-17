@@ -976,6 +976,145 @@
       font-weight: 600;
     }
 
+    /* 6. Grand Finale: Interactive 3D Photo Cube & "And the journey still continues..." */
+    .journey-cube-section {
+      width: 100%;
+      background: linear-gradient(135deg, #fffaf5 0%, #ffffff 55%, #fff6ee 100%);
+      border: 1.5px solid var(--orange-border);
+      border-top: 5px solid var(--orange-primary);
+      border-radius: 26px;
+      padding: 3.4rem 2.2rem 3.2rem;
+      text-align: center;
+      box-shadow:
+        0 22px 54px rgba(15, 15, 18, 0.08),
+        0 6px 20px rgba(255, 107, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .journey-cube-stage {
+      width: 300px;
+      height: 300px;
+      perspective: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.6rem auto;
+    }
+
+    .journey-cube-3d {
+      width: 220px;
+      height: 220px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spinJourneyCube 18s linear infinite;
+    }
+
+    .journey-cube-stage:hover .journey-cube-3d {
+      animation-play-state: paused;
+    }
+
+    @keyframes spinJourneyCube {
+      0%   { transform: rotateX(-14deg) rotateY(0deg); }
+      100% { transform: rotateX(-14deg) rotateY(360deg); }
+    }
+
+    .jc-face {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      background-color: #1a120b;
+      border: 3px solid var(--orange-primary);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      box-shadow:
+        0 14px 32px rgba(15, 15, 18, 0.25),
+        inset 0 0 18px rgba(255, 107, 0, 0.2);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .jc-face:hover {
+      border-color: #ff9c42;
+      box-shadow: 0 0 26px rgba(255, 107, 0, 0.45);
+    }
+
+    .jc-face img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      pointer-events: none;
+    }
+
+    .jc-front  { transform: rotateY(0deg) translateZ(110px); }
+    .jc-back   { transform: rotateY(180deg) translateZ(110px); }
+    .jc-right  { transform: rotateY(90deg) translateZ(110px); }
+    .jc-left   { transform: rotateY(-90deg) translateZ(110px); }
+    .jc-top    { transform: rotateX(90deg) translateZ(110px); }
+    .jc-bottom { transform: rotateX(-90deg) translateZ(110px); }
+
+    .journey-caption-wrap {
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .journey-divider {
+      width: 90px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--orange-primary), transparent);
+      border-radius: 99px;
+    }
+
+    .journey-tagline {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-deep), #1c1c22);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.3;
+    }
+
+    .journey-sub {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--black-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .cube-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--black-ink);
+      background-color: var(--bg-soft-tint);
+      border: 1.5px solid var(--orange-primary);
+      padding: 0.42rem 1.05rem;
+      border-radius: 999px;
+      margin-top: 0.25rem;
+    }
+
     /* Mobile & Tablet Responsive Design */
     @media (max-width: 960px) {
       .founder-hero {
@@ -1176,6 +1315,30 @@
       .honour-desc {
         font-size: 0.9rem;
       }
+
+      .journey-cube-section {
+        padding: 2.3rem 1.15rem 2.2rem;
+        border-radius: 20px;
+        gap: 1.65rem;
+      }
+
+      .journey-cube-stage {
+        width: 230px;
+        height: 230px;
+      }
+
+      .journey-cube-3d,
+      .jc-face {
+        width: 168px;
+        height: 168px;
+      }
+
+      .jc-front  { transform: rotateY(0deg) translateZ(84px); }
+      .jc-back   { transform: rotateY(180deg) translateZ(84px); }
+      .jc-right  { transform: rotateY(90deg) translateZ(84px); }
+      .jc-left   { transform: rotateY(-90deg) translateZ(84px); }
+      .jc-top    { transform: rotateX(90deg) translateZ(84px); }
+      .jc-bottom { transform: rotateX(-90deg) translateZ(84px); }
     }
   </style>
 </head>
@@ -1372,7 +1535,7 @@
 
       <!-- Interactive Trophy Cabinet Showcase with Click-to-Zoom -->
       <div class="cabinet-showcase-card">
-        <div class="cabinet-media-box" onclick="openCabinetModal()" role="button" tabindex="0" aria-label="Zoom into Trophy Cabinet" onkeydown="if(event.key==='Enter'||event.key===' ')openCabinetModal()">
+        <div class="cabinet-media-box" onclick="openLightbox('images/achievements/combined.webp', 'A Legacy of 41 Years & An Unbreakable Spirit — Trophy Cabinet')" role="button" tabindex="0" aria-label="Zoom into Trophy Cabinet" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('images/achievements/combined.webp', 'A Legacy of 41 Years & An Unbreakable Spirit — Trophy Cabinet')">
           <img src="images/achievements/combined.webp" alt="A Legacy of 41 Years &amp; An Unbreakable Spirit — Trophy Cabinet" />
           <div class="zoom-hint-pill"><span>&#128269;</span> Tap to Zoom</div>
         </div>
@@ -1389,7 +1552,7 @@
             <li>MD&rsquo;s Cup &amp; Cup of Honour</li>
             <li>BSF &amp; Rare Disease Citations</li>
           </ul>
-          <button type="button" class="inspect-cabinet-btn" onclick="openCabinetModal()">
+          <button type="button" class="inspect-cabinet-btn" onclick="openLightbox('images/achievements/combined.webp', 'A Legacy of 41 Years & An Unbreakable Spirit — Trophy Cabinet')">
             &#128269; Inspect Full-Screen Cabinet
           </button>
         </div>
@@ -1520,20 +1683,53 @@
       </div>
     </section>
 
+    <!-- 5. Grand Finale: Interactive 3D Photo Cube -->
+    <section class="journey-cube-section">
+      <div class="journey-cube-stage" title="Hover to pause &bull; Click any photo to inspect full screen">
+        <div class="journey-cube-3d">
+          <div class="jc-face jc-front" onclick="openLightbox('images/achievements/1.webp', 'Sanofi Recognition Plaque — 1.webp')">
+            <img src="images/achievements/1.webp" alt="Trophy &amp; Recognition 1" />
+          </div>
+          <div class="jc-face jc-back" onclick="openLightbox('images/achievements/6.webp', 'Sanofi Recognition Plaque — 6.webp')">
+            <img src="images/achievements/6.webp" alt="Trophy &amp; Recognition 6" />
+          </div>
+          <div class="jc-face jc-right" onclick="openLightbox('images/achievements/7.webp', 'Sanofi Congratulations Plaque — 7.webp')">
+            <img src="images/achievements/7.webp" alt="Trophy &amp; Recognition 7" />
+          </div>
+          <div class="jc-face jc-left" onclick="openLightbox('images/achievements/8.webp', 'SPC Entrepreneurialism & Innovation Award Trophy — 8.webp')">
+            <img src="images/achievements/8.webp" alt="Trophy &amp; Recognition 8" />
+          </div>
+          <div class="jc-face jc-top" onclick="openLightbox('images/achievements/9.webp', 'Sanofi Service & Gratitude Plaque — 9.webp')">
+            <img src="images/achievements/9.webp" alt="Trophy &amp; Recognition 9" />
+          </div>
+          <div class="jc-face jc-bottom" onclick="openLightbox('images/achievements/1.webp', 'Sanofi Recognition Plaque — 1.webp')">
+            <img src="images/achievements/1.webp" alt="Trophy &amp; Recognition 1" />
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-caption-wrap">
+        <div class="journey-divider"></div>
+        <h2 class="journey-tagline">And the journey still continues&hellip;</h2>
+        <p class="journey-sub">Four decades of dedication, institutional breakthroughs, and unwavering hope for Rare Disease patients across India.</p>
+        <span class="cube-hint-pill">&#128269; Hover to pause &bull; Click any photo to zoom</span>
+      </div>
+    </section>
+
   </main>
 
   <!-- Full-Screen Click-to-Zoom Lightbox Modal -->
-  <div class="lightbox-modal" id="cabinetLightbox" onclick="handleBackdropClick(event)" role="dialog" aria-modal="true" aria-label="Full-Screen Trophy Cabinet">
+  <div class="lightbox-modal" id="cabinetLightbox" onclick="handleBackdropClick(event)" role="dialog" aria-modal="true" aria-label="Full-Screen Image Viewer">
     <div class="lightbox-toolbar">
       <button type="button" class="lb-btn" id="zoomToggleBtn" onclick="toggleCabinetZoom()">&#128269; Zoom In</button>
       <button type="button" class="lb-close-btn" onclick="closeCabinetModal()" aria-label="Close Full-Screen View">&times;</button>
     </div>
 
     <div class="lightbox-viewport" id="lightboxViewport">
-      <img src="images/achievements/combined.webp" id="lightboxImg" alt="A Legacy of 41 Years &amp; An Unbreakable Spirit — Full Resolution" onclick="toggleCabinetZoom()" />
+      <img src="images/achievements/combined.webp" id="lightboxImg" alt="Full Resolution Preview" onclick="toggleCabinetZoom()" />
     </div>
 
-    <div class="lightbox-caption">
+    <div class="lightbox-caption" id="lightboxCaption">
       Click or tap image to toggle zoom &bull; Scroll or swipe to inspect individual plaques
     </div>
   </div>
@@ -1630,15 +1826,27 @@
     window.addEventListener('scroll', animateCounters);
     window.addEventListener('load', animateCounters);
 
-    // 4. Full-Screen Trophy Cabinet Lightbox & Zoom Controls
+    // 4. Full-Screen Lightbox & Zoom Controls (Used by Trophy Cabinet & 3D Cube)
     const cabinetLightbox = document.getElementById('cabinetLightbox');
     const lightboxViewport = document.getElementById('lightboxViewport');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
     const zoomToggleBtn = document.getElementById('zoomToggleBtn');
 
-    function openCabinetModal() {
+    function openLightbox(src, caption) {
+      if (src) lightboxImg.src = src;
+      if (caption) {
+        lightboxCaption.textContent = caption + ' — Click or tap image to toggle zoom';
+      } else {
+        lightboxCaption.textContent = 'Click or tap image to toggle zoom • Scroll or swipe to inspect';
+      }
       cabinetLightbox.classList.add('open');
       document.body.style.overflow = 'hidden';
       resetCabinetZoom();
+    }
+
+    function openCabinetModal() {
+      openLightbox('images/achievements/combined.webp', 'A Legacy of 41 Years & An Unbreakable Spirit — Trophy Cabinet');
     }
 
     function closeCabinetModal() {
@@ -1674,4 +1882,3 @@
 
 </body>
 </html>
-
