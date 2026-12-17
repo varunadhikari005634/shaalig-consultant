@@ -93,25 +93,24 @@
 
     /* Main Content Wrapper */
     .main-wrapper {
-      max-width: 1180px;
+      max-width: 960px;
       width: 100%;
       margin: auto;
       padding: 3rem 5% 4rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2.6rem;
+      gap: 2.25rem;
     }
 
-    /* 1. Top Centered CONTACT US Box */
+    /* 1. Top Centered CONTACT US Box (Aligned with 4-Card Row Below) */
     .contact-banner-card {
       width: 100%;
-      max-width: 880px;
       background: linear-gradient(180deg, #fffaf5 0%, #ffffff 78%);
       border: 1.5px solid var(--orange-border);
       border-top: 5px solid var(--orange-primary);
       border-radius: 22px;
-      padding: 3.1rem 2.5rem;
+      padding: 3rem 2.5rem;
       text-align: center;
       box-shadow:
         0 20px 48px rgba(15, 15, 18, 0.07),
@@ -124,7 +123,7 @@
       font-weight: 800;
       letter-spacing: 0.1em;
       color: var(--orange-primary);
-      margin-bottom: 1.05rem;
+      margin-bottom: 1rem;
     }
 
     .banner-desc {
@@ -136,28 +135,31 @@
       font-weight: 500;
     }
 
-    /* 2. Five Contact Cards Row */
+    /* 2. Four Equal, Perfectly Centered Contact Cards */
     .contact-cards-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 1.25rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.35rem;
+      align-items: stretch;
     }
 
     .contact-item-card {
       background-color: var(--bg-white);
       border: 1.5px solid var(--orange-border);
-      border-bottom: 3.5px solid var(--orange-primary);
+      border-bottom: 4px solid var(--orange-primary);
       border-radius: 20px;
-      padding: 2.2rem 1.15rem 2rem;
+      padding: 2.2rem 1.2rem;
+      min-height: 195px;
       text-align: center;
       text-decoration: none;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
+      gap: 1.15rem;
       box-shadow: 0 14px 34px rgba(15, 15, 18, 0.06);
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .contact-item-card:hover {
@@ -168,31 +170,31 @@
 
     /* Icon Image Slot */
     .icon-upload-slot {
-      width: 68px;
-      height: 68px;
-      border-radius: 16px;
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
       background-color: var(--bg-soft-tint);
       border: 1.5px solid rgba(255, 107, 0, 0.45);
       box-shadow: 0 6px 18px rgba(255, 107, 0, 0.14);
-      margin-bottom: 1.35rem;
+      padding: 8px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
     }
 
     .contact-item-card:hover .icon-upload-slot {
       border-color: var(--orange-primary);
       box-shadow: 0 10px 24px rgba(255, 107, 0, 0.24);
-      transform: scale(1.05);
+      transform: scale(1.06);
     }
 
     .icon-upload-slot img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
     }
 
@@ -203,20 +205,12 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--orange-primary);
-      margin-bottom: 0.55rem;
-    }
-
-    .card-detail {
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--black-body);
-      line-height: 1.55;
-      word-break: break-word;
+      margin: 0;
     }
 
     /* Subtle Corporate Registration Line at Bottom */
     .corporate-strip {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--black-muted);
       text-align: center;
@@ -230,13 +224,13 @@
     }
 
     /* Tablet & Mobile Responsive Breakpoints */
-    @media (max-width: 1024px) {
+    @media (max-width: 860px) {
       .contact-cards-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 600px) {
       header {
         padding: 0.95rem 4%;
       }
@@ -252,7 +246,7 @@
 
       .main-wrapper {
         padding: 2rem 4% 3rem;
-        gap: 1.85rem;
+        gap: 1.75rem;
       }
 
       .contact-banner-card {
@@ -264,22 +258,19 @@
       }
 
       .contact-cards-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1rem;
       }
 
-      .contact-item-card:last-child {
-        grid-column: 1 / -1;
+      .contact-item-card {
+        min-height: 170px;
+        padding: 1.75rem 1rem;
       }
     }
 
-    @media (max-width: 420px) {
+    @media (max-width: 400px) {
       .contact-cards-grid {
         grid-template-columns: 1fr;
-      }
-
-      .contact-item-card:last-child {
-        grid-column: auto;
       }
     }
   </style>
@@ -307,7 +298,7 @@
       </p>
     </section>
 
-    <!-- 2. Five Contact Cards -->
+    <!-- 2. Four Equal Contact Cards -->
     <section class="contact-cards-grid">
 
       <!-- Card 1: EMAIL -->
@@ -334,7 +325,7 @@
         <h2 class="card-heading">WHATSAPP</h2>
       </a>
 
-      <!-- Card 5: VISIT OFFICE -->
+      <!-- Card 4: VISIT OFFICE -->
       <a href="https://www.google.com/maps/search/?api=1&query=Shaalig+Consultants,+B-53,+Vishrantika,+Plot+No.+5A,+Sector-3,+Dwarka,+New+Delhi-110078,+INDIA" target="_blank" rel="noopener" class="contact-item-card">
         <div class="icon-upload-slot">
           <img src="images/contact/map.webp" alt="Location Map Icon" />
