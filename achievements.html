@@ -110,7 +110,7 @@
       position: relative;
     }
 
-    /* 1. Founder Profile Hero with Portrait Upload Frame & 3D Crest */
+    /* 1. Founder Profile Hero with Auto-Sliding Portrait Frame & 3D Crest */
     .founder-hero {
       width: 100%;
       background: linear-gradient(135deg, #fffaf5 0%, #ffffff 72%);
@@ -119,7 +119,7 @@
       border-radius: 22px;
       padding: 2.85rem 2.6rem;
       display: grid;
-      grid-template-columns: 220px minmax(0, 1fr) 200px;
+      grid-template-columns: 230px minmax(0, 1fr) 200px;
       align-items: center;
       gap: 2.2rem;
       box-shadow:
@@ -130,8 +130,8 @@
     }
 
     .founder-photo-slot {
-      width: 220px;
-      height: 255px;
+      width: 230px;
+      height: 270px;
       border-radius: 18px;
       background-color: var(--bg-soft-tint);
       border: 2px dashed rgba(255, 107, 0, 0.52);
@@ -145,16 +145,67 @@
       flex-shrink: 0;
     }
 
-    .founder-photo-slot img {
+    .founder-slide {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.65s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-soft-tint);
+      padding: 4px;
+    }
+
+    .founder-slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .founder-slide img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 12px;
       display: block;
     }
 
-    .founder-photo-slot img[src=""],
-    .founder-photo-slot img:not([src]) {
+    .founder-slide img[src=""],
+    .founder-slide img:not([src]) {
       opacity: 0;
+    }
+
+    /* Slider Dots for Founder Frame */
+    .founder-dots {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+      background: rgba(15, 15, 18, 0.55);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    .f-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .f-dot.active {
+      background: var(--orange-primary);
+      width: 18px;
+      border-radius: 99px;
     }
 
     .founder-details {
@@ -786,7 +837,7 @@
       pointer-events: none;
     }
 
-    /* 5. Honours, Trophies & Recognition (8 3D Cards with Blank Image Slots) */
+    /* 5. Honours, Trophies & Recognition (8 3D Cards with Adaptive Image Slots) */
     .honours-grid {
       width: 100%;
       display: grid;
@@ -840,9 +891,10 @@
       box-shadow: 0 22px 46px rgba(15, 15, 18, 0.1), 0 0 22px rgba(255, 107, 0, 0.1);
     }
 
+    /* Adaptive Image Slot: Shows portrait, square, and landscape photos without cropping */
     .honour-img-slot {
       width: 100%;
-      height: 220px;
+      height: 280px;
       border-radius: 14px;
       background-color: var(--bg-soft-tint);
       border: 1.5px dashed rgba(255, 107, 0, 0.45);
@@ -852,14 +904,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 10px;
       flex-shrink: 0;
     }
 
     .honour-img-slot img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
       display: block;
     }
 
@@ -1000,8 +1055,8 @@
       }
 
       .founder-photo-slot {
-        width: 185px;
-        height: 215px;
+        width: 205px;
+        height: 240px;
       }
 
       .founder-name {
@@ -1107,7 +1162,7 @@
       }
 
       .honour-img-slot {
-        height: 190px;
+        height: 230px;
       }
 
       .honour-meta {
@@ -1139,10 +1194,32 @@
   <!-- Main Achievements Content -->
   <main class="main-wrapper">
 
-    <!-- 1. Founder Profile Hero with Blank Portrait Slot & 3D Crest -->
+    <!-- 1. Founder Profile Hero with Auto-Sliding 4-Image Slot & 3D Crest -->
     <section class="founder-hero">
-      <div class="founder-photo-slot">
-        <img src="images/achievements/profile.webp" alt="Sanjeev K. Bhatnagar" onerror="this.style.display='none'" />
+      <div class="founder-photo-slot" id="founderSlider">
+        <!-- Founder Image 1 (Existing) -->
+        <div class="founder-slide active">
+          <img src="images/achievements/profile.webp" alt="Sanjeev K. Bhatnagar" onerror="this.style.display='none'" />
+        </div>
+        <!-- Founder Image 2 (Blank Slot - apna filename yahan daalein) -->
+        <div class="founder-slide">
+          <img src="" alt="Sanjeev K. Bhatnagar 2" onerror="this.style.display='none'" />
+        </div>
+        <!-- Founder Image 3 (Blank Slot - apna filename yahan daalein) -->
+        <div class="founder-slide">
+          <img src="" alt="Sanjeev K. Bhatnagar 3" onerror="this.style.display='none'" />
+        </div>
+        <!-- Founder Image 4 (Blank Slot - apna filename yahan daalein) -->
+        <div class="founder-slide">
+          <img src="" alt="Sanjeev K. Bhatnagar 4" onerror="this.style.display='none'" />
+        </div>
+
+        <div class="founder-dots" id="founderDots">
+          <span class="f-dot active" onclick="goToFounderSlide(0)"></span>
+          <span class="f-dot" onclick="goToFounderSlide(1)"></span>
+          <span class="f-dot" onclick="goToFounderSlide(2)"></span>
+          <span class="f-dot" onclick="goToFounderSlide(3)"></span>
+        </div>
       </div>
 
       <div class="founder-details">
@@ -1323,7 +1400,7 @@
         <!-- Honour 1 -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
-            <img src="images/achievements/sanofiraredisease.webp" alt="" onerror="this.style.display='none'" />
+            <img src="images/achievements/sanofiraredisease.webp" alt="Sanofi Rare Disease Recognition" onerror="this.style.display='none'" />
           </div>
           <div class="honour-meta">
             <span class="honour-tag">Corporate Recognition</span>
@@ -1338,7 +1415,7 @@
         <!-- Honour 2 -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
-            <img src="images/achievements/innovation.webp" alt="" onerror="this.style.display='none'" />
+            <img src="images/achievements/innovation.webp" alt="SPC Innovation Award 2023" onerror="this.style.display='none'" />
           </div>
           <div class="honour-meta">
             <span class="honour-tag">Innovation Award &bull; 2023</span>
@@ -1353,7 +1430,7 @@
         <!-- Honour 3 -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
-            <img src="images/achievements/leadership.webp" alt="" onerror="this.style.display='none'" />
+            <img src="images/achievements/leadership.webp" alt="MD's Cup 2010" onerror="this.style.display='none'" />
           </div>
           <div class="honour-meta">
             <span class="honour-tag">Leadership Trophy &bull; 2010</span>
@@ -1365,10 +1442,10 @@
           </p>
         </article>
 
-        <!-- Honour 4 -->
+        <!-- Honour 4 (Spelling Fixed: leadership.webp) -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
-            <img src="images/achievements/leaderhip.webp" alt="" onerror="this.style.display='none'" />
+            <img src="images/achievements/leadership.webp" alt="Team Excellence Trophy 2010" onerror="this.style.display='none'" />
           </div>
           <div class="honour-meta">
             <span class="honour-tag">Team Excellence &bull; 2010</span>
@@ -1380,10 +1457,10 @@
           </p>
         </article>
 
-        <!-- Honour 5 -->
+        <!-- Honour 5 (Path Fixed) -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
-            <img src="engagement-kiran-bedi.webp" alt="" onerror="this.style.display='none'" />
+            <img src="images/achievements/cup-of-honour-2009.webp" alt="Cup of Honour 2009" onerror="this.style.display='none'" />
           </div>
           <div class="honour-meta">
             <span class="honour-tag">CNS Team- Sanofi Aventis</span>
@@ -1395,10 +1472,10 @@
           </p>
         </article>
 
-        <!-- Honour 6 -->
+        <!-- Honour 6 (Path Fixed) -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
-            <img src="engagement-rita-joshi.webp" alt="" onerror="this.style.display='none'" />
+            <img src="images/achievements/cup-of-honour-2008.webp" alt="Cup of Honour 2008" onerror="this.style.display='none'" />
           </div>
           <div class="honour-meta">
             <span class="honour-tag">Internal Medicine Team- Sanofi Aventis</span>
@@ -1410,10 +1487,10 @@
           </p>
         </article>
 
-        <!-- Honour 7 -->
+        <!-- Honour 7 (Path Fixed) -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
-            <img src="engagement-rita-joshi.webp" alt="" onerror="this.style.display='none'" />
+            <img src="images/achievements/engagement-rita-joshi.webp" alt="Smt. Rita Bahuguna Joshi Engagement" onerror="this.style.display='none'" />
           </div>
           <div class="honour-meta">
             <span class="honour-tag">HOPE for Rare Disease Patient</span>
@@ -1425,10 +1502,10 @@
           </p>
         </article>
 
-        <!-- Honour 8 -->
+        <!-- Honour 8 (Path Fixed) -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
-            <img src="engagement-rita-joshi.webp" alt="" onerror="this.style.display='none'" />
+            <img src="images/achievements/engagement-kiran-bedi.webp" alt="Dr. Kiran Bedi Engagement" onerror="this.style.display='none'" />
           </div>
           <div class="honour-meta">
             <span class="honour-tag">Public Health Engagement</span>
@@ -1462,7 +1539,33 @@
   </div>
 
   <script>
-    // 1. Live 3D Tilt & Radial Glow Physics (Only active on desktop mouse pointers)
+    // 1. Founder 4-Image Auto Slider (Changes every 3 seconds)
+    const founderSlides = document.querySelectorAll('.founder-slide');
+    const founderDots = document.querySelectorAll('.f-dot');
+    let currentFounderIndex = 0;
+
+    function showFounderSlide(index) {
+      founderSlides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === index);
+      });
+      founderDots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === index);
+      });
+      currentFounderIndex = index;
+    }
+
+    function goToFounderSlide(index) {
+      showFounderSlide(index);
+    }
+
+    if (founderSlides.length > 1) {
+      setInterval(() => {
+        const nextIndex = (currentFounderIndex + 1) % founderSlides.length;
+        showFounderSlide(nextIndex);
+      }, 3000);
+    }
+
+    // 2. Live 3D Tilt & Radial Glow Physics (Only active on desktop mouse pointers)
     const tiltCards = document.querySelectorAll('.tilt-card');
     const isDesktopMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -1491,7 +1594,7 @@
       });
     }
 
-    // 2. Live Animated KPI Counters on Scroll
+    // 3. Live Animated KPI Counters on Scroll
     const kpiNumbers = document.querySelectorAll('.kpi-number');
     let kpiAnimated = false;
 
@@ -1527,7 +1630,7 @@
     window.addEventListener('scroll', animateCounters);
     window.addEventListener('load', animateCounters);
 
-    // 3. Full-Screen Trophy Cabinet Lightbox & Zoom Controls
+    // 4. Full-Screen Trophy Cabinet Lightbox & Zoom Controls
     const cabinetLightbox = document.getElementById('cabinetLightbox');
     const lightboxViewport = document.getElementById('lightboxViewport');
     const zoomToggleBtn = document.getElementById('zoomToggleBtn');
