@@ -43,7 +43,7 @@
         radial-gradient(circle at 88% 70%, rgba(255, 107, 0, 0.04) 0%, transparent 45%);
     }
 
-    /* Centered Navigation Bar (Consistent Across All Pages) */
+    /* Centered Navigation Bar */
     header {
       background-color: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(14px);
@@ -110,7 +110,7 @@
       position: relative;
     }
 
-    /* 1. Founder Profile Hero with Auto-Sliding Portrait Frame & 3D Crest */
+    /* 1. Founder Profile Hero */
     .founder-hero {
       width: 100%;
       background: linear-gradient(135deg, #fffaf5 0%, #ffffff 72%);
@@ -179,7 +179,6 @@
       opacity: 0;
     }
 
-    /* Slider Dots for Founder Frame */
     .founder-dots {
       position: absolute;
       bottom: 8px;
@@ -413,7 +412,7 @@
       border-radius: 999px;
     }
 
-    /* 3. 3D Executive Career Progression Timeline */
+    /* 3. Executive Career Progression Timeline */
     .timeline-container {
       width: 100%;
       position: relative;
@@ -556,7 +555,7 @@
       font-weight: 700;
     }
 
-    /* 4. Interactive Trophy Cabinet Showcase Card (Click-to-Zoom) */
+    /* 4. Interactive Trophy Cabinet Showcase Card */
     .cabinet-showcase-card {
       width: 100%;
       background: linear-gradient(135deg, #fffaf5 0%, #ffffff 78%);
@@ -837,7 +836,7 @@
       pointer-events: none;
     }
 
-    /* 5. Honours, Trophies & Recognition (8 3D Cards with Adaptive Image Slots) */
+    /* 5. Honours, Trophies & Recognition */
     .honours-grid {
       width: 100%;
       display: grid;
@@ -891,7 +890,6 @@
       box-shadow: 0 22px 46px rgba(15, 15, 18, 0.1), 0 0 22px rgba(255, 107, 0, 0.1);
     }
 
-    /* Adaptive Image Slot: Shows portrait, square, and landscape photos without cropping */
     .honour-img-slot {
       width: 100%;
       height: 280px;
@@ -976,14 +974,14 @@
       font-weight: 600;
     }
 
-    /* 6. Grand Finale: Interactive 3D Photo Cube & "And the journey still continues..." */
+    /* 6. Grand Finale: Clickable 3D Photo Cube + Mobile-Friendly Gallery Strip */
     .journey-cube-section {
       width: 100%;
       background: linear-gradient(135deg, #fffaf5 0%, #ffffff 55%, #fff6ee 100%);
       border: 1.5px solid var(--orange-border);
       border-top: 5px solid var(--orange-primary);
       border-radius: 26px;
-      padding: 3.4rem 2.2rem 3.2rem;
+      padding: 3.4rem 2.2rem 3rem;
       text-align: center;
       box-shadow:
         0 22px 54px rgba(15, 15, 18, 0.08),
@@ -991,19 +989,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2.2rem;
+      gap: 2.1rem;
       position: relative;
-      overflow: hidden;
+      overflow: visible;
     }
 
     .journey-cube-stage {
-      width: 300px;
-      height: 300px;
+      width: 320px;
+      height: 320px;
       perspective: 1100px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0.6rem auto;
+      margin: 0.5rem auto;
+      position: relative;
+      z-index: 2;
+      touch-action: manipulation;
     }
 
     .journey-cube-3d {
@@ -1011,10 +1012,13 @@
       height: 220px;
       position: relative;
       transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
       animation: spinJourneyCube 18s linear infinite;
     }
 
-    .journey-cube-stage:hover .journey-cube-3d {
+    .journey-cube-stage:hover .journey-cube-3d,
+    .journey-cube-stage:active .journey-cube-3d,
+    .journey-cube-3d.paused {
       animation-play-state: paused;
     }
 
@@ -1025,17 +1029,22 @@
 
     .jc-face {
       position: absolute;
+      inset: 0;
       width: 220px;
       height: 220px;
       background-color: #1a120b;
       border: 3px solid var(--orange-primary);
       border-radius: 14px;
       overflow: hidden;
-      cursor: zoom-in;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 8px;
+      appearance: none;
+      -webkit-appearance: none;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       box-shadow:
         0 14px 32px rgba(15, 15, 18, 0.25),
         inset 0 0 18px rgba(255, 107, 0, 0.2);
@@ -1064,6 +1073,65 @@
     .jc-left   { transform: rotateY(-90deg) translateZ(110px); }
     .jc-top    { transform: rotateX(90deg) translateZ(110px); }
     .jc-bottom { transform: rotateX(-90deg) translateZ(110px); }
+
+    /* Guaranteed 1-Tap Clickable Thumbnail Strip (Great for Mobile) */
+    .cube-thumbs-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      max-width: 680px;
+      width: 100%;
+      z-index: 3;
+    }
+
+    .cube-thumb-btn {
+      width: 66px;
+      height: 66px;
+      border-radius: 12px;
+      border: 2px solid var(--orange-border);
+      background: #1a120b;
+      padding: 3px;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cube-thumb-btn:hover,
+    .cube-thumb-btn:focus-visible {
+      transform: translateY(-3px) scale(1.05);
+      border-color: var(--orange-primary);
+      box-shadow: 0 8px 18px rgba(255, 107, 0, 0.28);
+      outline: none;
+    }
+
+    .cube-thumb-btn img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 7px;
+      pointer-events: none;
+    }
+
+    .cube-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--black-ink);
+      background-color: var(--bg-soft-tint);
+      border: 1.5px solid var(--orange-primary);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+    }
 
     .journey-caption-wrap {
       max-width: 720px;
@@ -1294,9 +1362,9 @@
       }
 
       .journey-cube-section {
-        padding: 2.3rem 1.15rem 2.2rem;
+        padding: 2.2rem 1rem 2rem;
         border-radius: 20px;
-        gap: 1.65rem;
+        gap: 1.5rem;
       }
 
       .journey-cube-stage {
@@ -1306,16 +1374,26 @@
 
       .journey-cube-3d,
       .jc-face {
-        width: 168px;
-        height: 168px;
+        width: 164px;
+        height: 164px;
       }
 
-      .jc-front  { transform: rotateY(0deg) translateZ(84px); }
-      .jc-back   { transform: rotateY(180deg) translateZ(84px); }
-      .jc-right  { transform: rotateY(90deg) translateZ(84px); }
-      .jc-left   { transform: rotateY(-90deg) translateZ(84px); }
-      .jc-top    { transform: rotateX(90deg) translateZ(84px); }
-      .jc-bottom { transform: rotateX(-90deg) translateZ(84px); }
+      .jc-front  { transform: rotateY(0deg) translateZ(82px); }
+      .jc-back   { transform: rotateY(180deg) translateZ(82px); }
+      .jc-right  { transform: rotateY(90deg) translateZ(82px); }
+      .jc-left   { transform: rotateY(-90deg) translateZ(82px); }
+      .jc-top    { transform: rotateX(90deg) translateZ(82px); }
+      .jc-bottom { transform: rotateX(-90deg) translateZ(82px); }
+
+      .cube-thumbs-row {
+        gap: 0.55rem;
+      }
+
+      .cube-thumb-btn {
+        width: 56px;
+        height: 56px;
+        border-radius: 10px;
+      }
     }
   </style>
 </head>
@@ -1337,19 +1415,15 @@
     <!-- 1. Founder Profile Hero with Auto-Sliding 4-Image Slot & 3D Crest -->
     <section class="founder-hero">
       <div class="founder-photo-slot" id="founderSlider">
-        <!-- Founder Image 1 -->
         <div class="founder-slide active">
           <img src="images/achievements/founder.webp" alt="Sanjeev K. Bhatnagar" onerror="this.style.display='none'" />
         </div>
-        <!-- Founder Image 2 -->
         <div class="founder-slide">
           <img src="images/achievements/3.webp" alt="Sanjeev K. Bhatnagar — Institutional Engagement 1" onerror="this.style.display='none'" />
         </div>
-        <!-- Founder Image 3 -->
         <div class="founder-slide">
           <img src="images/achievements/4.webp" alt="Sanjeev K. Bhatnagar — Institutional Engagement 2" onerror="this.style.display='none'" />
         </div>
-        <!-- Founder Image 4 -->
         <div class="founder-slide">
           <img src="images/achievements/5.webp" alt="Sanjeev K. Bhatnagar — Institutional Engagement 3" onerror="this.style.display='none'" />
         </div>
@@ -1426,15 +1500,13 @@
       </div>
     </section>
 
-    <!-- 3. Section 3.1: Executive Career Progression (3D Interactive Timeline) -->
+    <!-- 3. Section 3.1: Executive Career Progression -->
     <section>
       <div class="section-header-wrap">
         <h2 class="section-heading">EXECUTIVE CAREER PROGRESSION</h2>
       </div>
 
       <div class="timeline-container">
-
-        <!-- Milestone 5 -->
         <article class="timeline-card-3d tilt-card">
           <div class="tl-top">
             <span class="tl-tenure">1984 &ndash; 1991</span>
@@ -1446,7 +1518,6 @@
           </p>
         </article>
 
-        <!-- Milestone 4 -->
         <article class="timeline-card-3d tilt-card">
           <div class="tl-top">
             <span class="tl-tenure">1991 &ndash; 2004</span>
@@ -1458,7 +1529,6 @@
           </p>
         </article>
 
-        <!-- Milestone 3 -->
         <article class="timeline-card-3d tilt-card">
           <div class="tl-top">
             <span class="tl-tenure">2005 &ndash; 2012</span>
@@ -1476,7 +1546,6 @@
           </ul>
         </article>
 
-        <!-- Milestone 2 -->
         <article class="timeline-card-3d tilt-card">
           <div class="tl-top">
             <span class="tl-tenure">2012 &ndash; 2025</span>
@@ -1488,7 +1557,6 @@
           </p>
         </article>
 
-        <!-- Milestone 1 -->
         <article class="timeline-card-3d tilt-card">
           <div class="tl-top">
             <span class="tl-tenure">Mar 2025 &ndash; Present</span>
@@ -1499,18 +1567,16 @@
             Overseeing All-India rare disease operations, national sales team, Reimbursable Institutions, Centres of Excellence (NPRD), and State Business Operations.
           </p>
         </article>
-
       </div>
     </section>
 
-    <!-- 4. Section 3.2: Honours, Trophies & Recognition + Interactive Trophy Cabinet Showcase -->
+    <!-- 4. Section 3.2: Honours, Trophies & Recognition + Interactive Trophy Cabinet -->
     <section>
       <div class="section-header-wrap">
         <h2 class="section-heading">HONOURS, TROPHIES &amp; RECOGNITION</h2>
         <span class="section-badge">Interactive Trophy Cabinet</span>
       </div>
 
-      <!-- Interactive Trophy Cabinet Showcase with Click-to-Zoom -->
       <div class="cabinet-showcase-card">
         <div class="cabinet-media-box" onclick="openLightbox('images/achievements/combined.webp', 'A Legacy of 41 Years & An Unbreakable Spirit — Trophy Cabinet')" role="button" tabindex="0" aria-label="Zoom into Trophy Cabinet" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('images/achievements/combined.webp', 'A Legacy of 41 Years & An Unbreakable Spirit — Trophy Cabinet')">
           <img src="images/achievements/combined.webp" alt="A Legacy of 41 Years &amp; An Unbreakable Spirit — Trophy Cabinet" />
@@ -1536,8 +1602,6 @@
       </div>
 
       <div class="honours-grid">
-
-        <!-- Honour 1 -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
             <img src="images/achievements/sanofiraredisease.webp" alt="Sanofi Rare Disease Recognition" onerror="this.style.display='none'" />
@@ -1552,7 +1616,6 @@
           </p>
         </article>
 
-        <!-- Honour 2 -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
             <img src="images/achievements/innovation.webp" alt="SPC Innovation Award 2023" onerror="this.style.display='none'" />
@@ -1567,7 +1630,6 @@
           </p>
         </article>
 
-        <!-- Honour 3 -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
             <img src="images/achievements/business.webp" alt="MD's Cup 2010" onerror="this.style.display='none'" />
@@ -1582,7 +1644,6 @@
           </p>
         </article>
 
-        <!-- Honour 4 -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
             <img src="images/achievements/leadership.webp" alt="Team Excellence Trophy 2010" onerror="this.style.display='none'" />
@@ -1597,7 +1658,6 @@
           </p>
         </article>
 
-        <!-- Honour 5 -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
             <img src="images/achievements/cup-of-honour-2009.webp" alt="Cup of Honour 2009" onerror="this.style.display='none'" />
@@ -1612,7 +1672,6 @@
           </p>
         </article>
 
-        <!-- Honour 6 -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
             <img src="images/achievements/cup-of-honour-2008.webp" alt="Cup of Honour 2008" onerror="this.style.display='none'" />
@@ -1627,7 +1686,6 @@
           </p>
         </article>
 
-        <!-- Honour 7 -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
             <img src="images/achievements/a.webp" alt="Smt. Rita Bahuguna Joshi Engagement" onerror="this.style.display='none'" />
@@ -1642,7 +1700,6 @@
           </p>
         </article>
 
-        <!-- Honour 8 -->
         <article class="honour-card-3d tilt-card">
           <div class="honour-img-slot">
             <img src="images/achievements/2.webp" alt="Dr. Kiran Bedi Engagement" onerror="this.style.display='none'" />
@@ -1656,34 +1713,54 @@
             Partnered with Magsaysay Awardee <strong>Dr. Kiran Bedi</strong> on Rabies &amp; Public Health Patient Awareness Programme at Tihar Jail; pioneered institutional pharma engagement across Tihar Jail, Hotel Industry. <strong>Typhoid immunization of Jail inmates &amp; Hotel employees</strong>.
           </p>
         </article>
-
       </div>
     </section>
 
-    <!-- 5. Grand Finale: Interactive 3D Photo Cube -->
+    <!-- 5. Grand Finale: Clickable 3D Photo Cube + Quick-Tap Strip -->
     <section class="journey-cube-section">
-      <div class="journey-cube-stage" title="Hover to pause &bull; Click any photo to inspect full screen">
-        <div class="journey-cube-3d">
-          <div class="jc-face jc-front" onclick="openLightbox('images/achievements/1.webp', 'Sanofi Recognition Plaque — 1.webp')">
-            <img src="images/achievements/a.webp" alt="Trophy &amp; Recognition 1" />
-          </div>
-          <div class="jc-face jc-back" onclick="openLightbox('images/achievements/6.webp', 'Sanofi Recognition Plaque — 6.webp')">
-            <img src="images/achievements/5.webp" alt="Trophy &amp; Recognition 6" />
-          </div>
-          <div class="jc-face jc-right" onclick="openLightbox('images/achievements/7.webp', 'Sanofi Congratulations Plaque — 7.webp')">
-            <img src="images/achievements/1.webp" alt="Trophy &amp; Recognition 7" />
-          </div>
-          <div class="jc-face jc-left" onclick="openLightbox('images/achievements/8.webp', 'SPC Entrepreneurialism & Innovation Award Trophy — 8.webp')">
-            <img src="images/achievements/4.webp" alt="Trophy &amp; Recognition 8" />
-          </div>
-          <div class="jc-face jc-top" onclick="openLightbox('images/achievements/9.webp', 'Sanofi Service & Gratitude Plaque — 9.webp')">
-            <img src="images/achievements/3.webp" alt="Trophy &amp; Recognition 9" />
-          </div>
-          <div class="jc-face jc-bottom" onclick="openLightbox('images/achievements/1.webp', 'Sanofi Recognition Plaque — 1.webp')">
-            <img src="images/achievements/1.webp" alt="Trophy &amp; Recognition 1" />
-          </div>
+      <div class="journey-cube-stage" id="journeyCubeStage" title="Hover to pause • Tap any photo to view full screen">
+        <div class="journey-cube-3d" id="journeyCube3d">
+          <button type="button" class="jc-face jc-front" onclick="openLightbox('images/achievements/a.webp', 'Public Health Engagement')" aria-label="View image a.webp">
+            <img src="images/achievements/a.webp" alt="Achievement Photo A" />
+          </button>
+          <button type="button" class="jc-face jc-back" onclick="openLightbox('images/achievements/5.webp', 'Institutional Engagement')" aria-label="View image 5.webp">
+            <img src="images/achievements/5.webp" alt="Achievement Photo 5" />
+          </button>
+          <button type="button" class="jc-face jc-right" onclick="openLightbox('images/achievements/1.webp', 'Sanofi Recognition Plaque')" aria-label="View image 1.webp">
+            <img src="images/achievements/1.webp" alt="Achievement Photo 1" />
+          </button>
+          <button type="button" class="jc-face jc-left" onclick="openLightbox('images/achievements/4.webp', 'Institutional Engagement')" aria-label="View image 4.webp">
+            <img src="images/achievements/4.webp" alt="Achievement Photo 4" />
+          </button>
+          <button type="button" class="jc-face jc-top" onclick="openLightbox('images/achievements/3.webp', 'Institutional Engagement')" aria-label="View image 3.webp">
+            <img src="images/achievements/3.webp" alt="Achievement Photo 3" />
+          </button>
+          <button type="button" class="jc-face jc-bottom" onclick="openLightbox('images/achievements/1.webp', 'Sanofi Recognition Plaque')" aria-label="View image 1.webp">
+            <img src="images/achievements/1.webp" alt="Achievement Photo 1" />
+          </button>
         </div>
       </div>
+
+      <!-- Mobile-friendly 1-tap thumbnail row -->
+      <div class="cube-thumbs-row" aria-label="Quick photo gallery">
+        <button type="button" class="cube-thumb-btn" onclick="openLightbox('images/achievements/a.webp', 'Public Health Engagement')" aria-label="Open photo A">
+          <img src="images/achievements/a.webp" alt="Thumb A" />
+        </button>
+        <button type="button" class="cube-thumb-btn" onclick="openLightbox('images/achievements/5.webp', 'Institutional Engagement')" aria-label="Open photo 5">
+          <img src="images/achievements/5.webp" alt="Thumb 5" />
+        </button>
+        <button type="button" class="cube-thumb-btn" onclick="openLightbox('images/achievements/1.webp', 'Sanofi Recognition Plaque')" aria-label="Open photo 1">
+          <img src="images/achievements/1.webp" alt="Thumb 1" />
+        </button>
+        <button type="button" class="cube-thumb-btn" onclick="openLightbox('images/achievements/4.webp', 'Institutional Engagement')" aria-label="Open photo 4">
+          <img src="images/achievements/4.webp" alt="Thumb 4" />
+        </button>
+        <button type="button" class="cube-thumb-btn" onclick="openLightbox('images/achievements/3.webp', 'Institutional Engagement')" aria-label="Open photo 3">
+          <img src="images/achievements/3.webp" alt="Thumb 3" />
+        </button>
+      </div>
+
+      <span class="cube-hint-pill">&#128269; Tap cube or any thumbnail to zoom</span>
 
       <div class="journey-caption-wrap">
         <div class="journey-divider"></div>
@@ -1705,7 +1782,7 @@
     </div>
 
     <div class="lightbox-caption" id="lightboxCaption">
-      Click or tap image to toggle zoom &bull; Scroll or swipe to inspect individual plaques
+      Click or tap image to toggle zoom &bull; Scroll or swipe to inspect
     </div>
   </div>
 
@@ -1801,14 +1878,16 @@
     window.addEventListener('scroll', animateCounters);
     window.addEventListener('load', animateCounters);
 
-    // 4. Full-Screen Lightbox & Zoom Controls (Used by Trophy Cabinet & 3D Cube)
+    // 4. Full-Screen Lightbox & Zoom Controls
     const cabinetLightbox = document.getElementById('cabinetLightbox');
     const lightboxViewport = document.getElementById('lightboxViewport');
     const lightboxImg = document.getElementById('lightboxImg');
     const lightboxCaption = document.getElementById('lightboxCaption');
     const zoomToggleBtn = document.getElementById('zoomToggleBtn');
+    const journeyCube3d = document.getElementById('journeyCube3d');
 
     function openLightbox(src, caption) {
+      if (journeyCube3d) journeyCube3d.classList.add('paused');
       if (src) lightboxImg.src = src;
       if (caption) {
         lightboxCaption.textContent = caption + ' — Click or tap image to toggle zoom';
@@ -1828,6 +1907,7 @@
       cabinetLightbox.classList.remove('open');
       document.body.style.overflow = '';
       resetCabinetZoom();
+      if (journeyCube3d) journeyCube3d.classList.remove('paused');
     }
 
     function resetCabinetZoom() {
