@@ -185,25 +185,28 @@
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 6px;
+      gap: 5px;
       z-index: 5;
       background: rgba(15, 15, 18, 0.55);
       padding: 4px 8px;
       border-radius: 999px;
+      max-width: 92%;
+      justify-content: center;
     }
 
     .f-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.5);
       cursor: pointer;
       transition: all 0.25s ease;
+      flex-shrink: 0;
     }
 
     .f-dot.active {
       background: var(--orange-primary);
-      width: 18px;
+      width: 15px;
       border-radius: 99px;
     }
 
@@ -974,7 +977,7 @@
       font-weight: 600;
     }
 
-    /* 5.5 NEW: Featured Recognition Moments 3-Column Strip */
+    /* 5.5 Featured Recognition Moments 3-Column Strip */
     .moments-subsection {
       margin-top: 2.2rem;
       display: flex;
@@ -1544,7 +1547,7 @@
   <!-- Main Achievements Content -->
   <main class="main-wrapper">
 
-    <!-- 1. Founder Profile Hero with Auto-Sliding 4-Image Slot & 3D Crest -->
+    <!-- 1. Founder Profile Hero with Auto-Sliding 8-Image Slot & 3D Crest -->
     <section class="founder-hero">
       <div class="founder-photo-slot" id="founderSlider">
         <div class="founder-slide active">
@@ -1560,25 +1563,27 @@
           <img src="images/achievements/5.webp" alt="Sanjeev K. Bhatnagar — Institutional Engagement 3" onerror="this.style.display='none'" />
         </div>
         <div class="founder-slide">
-          <img src="images/01 - Certificate Presentation.webp" alt="Sanjeev K. Bhatnagar — Institutional Engagement 3" onerror="this.style.display='none'" />
+          <img src="images/achievements/01 - Certificate Presentation.webp" alt="Certificate Presentation" onerror="this.style.display='none'" />
         </div>
         <div class="founder-slide">
-          <img src="images/02 - RD Team Darers.webp" alt="Sanjeev K. Bhatnagar — Institutional Engagement 3" onerror="this.style.display='none'" />
+          <img src="images/achievements/02 - RD Team Darers.webp" alt="RD Team Darers" onerror="this.style.display='none'" />
         </div>
         <div class="founder-slide">
-          <img src="images/03 - Onstage Recognition.webp" alt="Sanjeev K. Bhatnagar — Institutional Engagement 3" onerror="this.style.display='none'" />
+          <img src="images/achievements/03 - Onstage Recognition.webp" alt="Onstage Recognition" onerror="this.style.display='none'" />
         </div>
         <div class="founder-slide">
-          <img src="images/a.webp" alt="Sanjeev K. Bhatnagar — Institutional Engagement 3" onerror="this.style.display='none'" />
+          <img src="images/achievements/a.webp" alt="Public Health Engagement" onerror="this.style.display='none'" />
         </div>
-        
-        
 
         <div class="founder-dots" id="founderDots">
           <span class="f-dot active" onclick="goToFounderSlide(0)"></span>
           <span class="f-dot" onclick="goToFounderSlide(1)"></span>
           <span class="f-dot" onclick="goToFounderSlide(2)"></span>
           <span class="f-dot" onclick="goToFounderSlide(3)"></span>
+          <span class="f-dot" onclick="goToFounderSlide(4)"></span>
+          <span class="f-dot" onclick="goToFounderSlide(5)"></span>
+          <span class="f-dot" onclick="goToFounderSlide(6)"></span>
+          <span class="f-dot" onclick="goToFounderSlide(7)"></span>
         </div>
       </div>
 
@@ -1861,7 +1866,7 @@
         </article>
       </div>
 
-      <!-- NEW: 3-Column Featured Recognition Moments Strip -->
+      <!-- 3-Column Featured Recognition Moments Strip -->
       <div class="moments-subsection">
         <div class="moments-header">
           <h3 class="moments-title">FEATURED RECOGNITION MOMENTS</h3>
@@ -1974,7 +1979,7 @@
   </div>
 
   <script>
-    // 1. Founder 4-Image Auto Slider (Changes every 3 seconds)
+    // 1. Founder 8-Image Auto Slider (Changes every 3 seconds)
     const founderSlides = document.querySelectorAll('.founder-slide');
     const founderDots = document.querySelectorAll('.f-dot');
     let currentFounderIndex = 0;
