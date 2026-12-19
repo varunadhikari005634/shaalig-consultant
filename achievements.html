@@ -974,6 +974,125 @@
       font-weight: 600;
     }
 
+    /* 5.5 NEW: Featured Recognition Moments 3-Column Strip */
+    .moments-subsection {
+      margin-top: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .moments-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1.5px dashed var(--orange-border);
+    }
+
+    .moments-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--black-ink);
+    }
+
+    .moments-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.45rem;
+    }
+
+    .moment-card {
+      background-color: var(--bg-white);
+      border: 1.5px solid var(--orange-border);
+      border-top: 4px solid var(--orange-primary);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(15, 15, 18, 0.06);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .moment-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange-primary);
+      box-shadow: 0 18px 38px rgba(15, 15, 18, 0.1), 0 0 18px rgba(255, 107, 0, 0.1);
+    }
+
+    .moment-img-wrap {
+      width: 100%;
+      height: 235px;
+      background-color: #1a120b;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .moment-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .moment-card:hover .moment-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .moment-zoom-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(15, 15, 18, 0.85);
+      color: #ffffff;
+      border: 1px solid var(--orange-primary);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .moment-caption-box {
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      background-color: var(--bg-soft-tint);
+      border-top: 1px solid var(--orange-border);
+      flex: 1;
+    }
+
+    .moment-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange-primary);
+    }
+
+    .moment-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--black-ink);
+      line-height: 1.35;
+    }
+
     /* 6. Grand Finale: Clickable 3D Photo Cube + Mobile-Friendly Gallery Strip */
     .journey-cube-section {
       width: 100%;
@@ -1211,6 +1330,10 @@
         grid-template-columns: 1fr;
         gap: 1.45rem;
       }
+
+      .moments-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 600px) {
@@ -1359,6 +1482,15 @@
 
       .honour-desc {
         font-size: 0.9rem;
+      }
+
+      .moments-grid {
+        grid-template-columns: 1fr;
+        gap: 1.15rem;
+      }
+
+      .moment-img-wrap {
+        height: 220px;
       }
 
       .journey-cube-section {
@@ -1713,6 +1845,49 @@
             Partnered with Magsaysay Awardee <strong>Dr. Kiran Bedi</strong> on Rabies &amp; Public Health Patient Awareness Programme at Tihar Jail; pioneered institutional pharma engagement across Tihar Jail, Hotel Industry. <strong>Typhoid immunization of Jail inmates &amp; Hotel employees</strong>.
           </p>
         </article>
+      </div>
+
+      <!-- NEW: 3-Column Featured Recognition Moments Strip -->
+      <div class="moments-subsection">
+        <div class="moments-header">
+          <h3 class="moments-title">FEATURED RECOGNITION MOMENTS</h3>
+          <span class="section-badge">Tap Any Photo to Zoom</span>
+        </div>
+
+        <div class="moments-grid">
+          <article class="moment-card">
+            <div class="moment-img-wrap" onclick="openLightbox('images/achievements/01 - Certificate Presentation.webp', 'Certificate Presentation')" role="button" tabindex="0" aria-label="Zoom Certificate Presentation" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('images/achievements/01 - Certificate Presentation.webp', 'Certificate Presentation')">
+              <img src="images/achievements/01 - Certificate Presentation.webp" alt="01 - Certificate Presentation" onerror="this.style.display='none'" />
+              <span class="moment-zoom-badge">&#128269; Zoom</span>
+            </div>
+            <div class="moment-caption-box">
+              <span class="moment-tag">Moment 01</span>
+              <h4 class="moment-label">Certificate Presentation</h4>
+            </div>
+          </article>
+
+          <article class="moment-card">
+            <div class="moment-img-wrap" onclick="openLightbox('images/achievements/02 - RD Team Darers.webp', 'RD Team Darers')" role="button" tabindex="0" aria-label="Zoom RD Team Darers" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('images/achievements/02 - RD Team Darers.webp', 'RD Team Darers')">
+              <img src="images/achievements/02 - RD Team Darers.webp" alt="02 - RD Team Darers" onerror="this.style.display='none'" />
+              <span class="moment-zoom-badge">&#128269; Zoom</span>
+            </div>
+            <div class="moment-caption-box">
+              <span class="moment-tag">Moment 02</span>
+              <h4 class="moment-label">RD Team Darers</h4>
+            </div>
+          </article>
+
+          <article class="moment-card">
+            <div class="moment-img-wrap" onclick="openLightbox('images/achievements/03 - Onstage Recognition.webp', 'Onstage Recognition')" role="button" tabindex="0" aria-label="Zoom Onstage Recognition" onkeydown="if(event.key==='Enter'||event.key===' ')openLightbox('images/achievements/03 - Onstage Recognition.webp', 'Onstage Recognition')">
+              <img src="images/achievements/03 - Onstage Recognition.webp" alt="03 - Onstage Recognition" onerror="this.style.display='none'" />
+              <span class="moment-zoom-badge">&#128269; Zoom</span>
+            </div>
+            <div class="moment-caption-box">
+              <span class="moment-tag">Moment 03</span>
+              <h4 class="moment-label">Onstage Recognition</h4>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
