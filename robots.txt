@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /images/services/img.html
+
+Sitemap: https://www.shaaligconsultants.com/sitemap.xml
