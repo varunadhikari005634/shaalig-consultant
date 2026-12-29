@@ -438,45 +438,43 @@
       transform: translateZ(40px);
     }
 
-    /* Tagline Heading + 2-Line Subheading Group */
+    /* Tagline Orange Heading Box + 2-Line Subheading Group */
     .tagline-block {
-      margin-top: 0.75rem;
+      margin-top: 1.15rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.45rem;
+      gap: 0.75rem;
       transform: translateZ(28px);
+      width: 100%;
     }
 
     .banner-tagline {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-deep));
+      color: #ffffff;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(1.08rem, 2.2vw, 1.38rem);
+      font-size: clamp(1.02rem, 2vw, 1.28rem);
       font-weight: 800;
       font-style: normal;
-      color: var(--black-ink);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       line-height: 1.35;
+      padding: 0.65rem 1.85rem;
+      border-radius: 12px;
       margin: 0;
-    }
-
-    .tagline-divider {
-      width: 56px;
-      height: 2.5px;
-      background: linear-gradient(90deg, var(--orange-primary), var(--orange-deep));
-      border-radius: 99px;
-      margin: 0.1rem 0;
+      box-shadow: 0 8px 22px rgba(255, 107, 0, 0.28);
+      text-align: center;
     }
 
     .banner-subtagline {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(0.88rem, 1.45vw, 1rem);
+      font-size: clamp(0.9rem, 1.45vw, 1.02rem);
       font-weight: 500;
       color: var(--black-muted);
-      max-width: 660px;
+      max-width: 680px;
       margin: 0 auto;
-      line-height: 1.55;
-      border-top: none;
-      padding-top: 0;
+      line-height: 1.6;
+      text-align: center;
     }
 
     /* 1.5 Live 3D Impact Counters Strip */
@@ -1076,7 +1074,8 @@
       }
 
       .banner-tagline {
-        font-size: 1.02rem;
+        font-size: 1rem;
+        padding: 0.55rem 1.2rem;
       }
 
       .banner-subtagline {
@@ -1212,8 +1211,7 @@
       </div>
       <h1 class="banner-title">SHAALIG CONSULTANTS</h1>
       <div class="tagline-block">
-        <p class="banner-tagline">&ldquo;Pharmaceutical Market Access &amp; Strategic Consulting&rdquo;</p>
-        <span class="tagline-divider" aria-hidden="true"></span>
+        <h2 class="banner-tagline">&ldquo;Pharmaceutical Market Access &amp; Strategic Consulting&rdquo;</h2>
         <p class="banner-subtagline">Building market access, institutional partnerships and sustainable patient access, with particular expertise in rare diseases.</p>
       </div>
     </section>
