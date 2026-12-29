@@ -438,26 +438,45 @@
       transform: translateZ(40px);
     }
 
-    .banner-tagline {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-style: italic;
-      font-size: clamp(1.05rem, 2.1vw, 1.28rem);
-      font-weight: 700;
-      color: var(--black-ink);
-      letter-spacing: 0.03em;
+    /* Tagline Heading + 2-Line Subheading Group */
+    .tagline-block {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
       transform: translateZ(28px);
     }
+
+    .banner-tagline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.08rem, 2.2vw, 1.38rem);
+      font-weight: 800;
+      font-style: normal;
+      color: var(--black-ink);
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+      margin: 0;
+    }
+
+    .tagline-divider {
+      width: 56px;
+      height: 2.5px;
+      background: linear-gradient(90deg, var(--orange-primary), var(--orange-deep));
+      border-radius: 99px;
+      margin: 0.1rem 0;
+    }
+
     .banner-subtagline {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(0.9rem, 1.5vw, 1.02rem);
+      font-size: clamp(0.88rem, 1.45vw, 1rem);
       font-weight: 500;
       color: var(--black-muted);
-      max-width: 720px;
-      margin: 0.65rem auto 0;
-      line-height: 1.6;
-      padding-top: 0.65rem;
-      border-top: 1px solid var(--orange-border);
-      transform: translateZ(22px);
+      max-width: 660px;
+      margin: 0 auto;
+      line-height: 1.55;
+      border-top: none;
+      padding-top: 0;
     }
 
     /* 1.5 Live 3D Impact Counters Strip */
@@ -979,7 +998,9 @@
       .brand-banner-card,
       .logo-3d-stage,
       .banner-title,
+      .tagline-block,
       .banner-tagline,
+      .banner-subtagline,
       .metric-3d-card,
       .metric-val,
       .metric-lbl,
@@ -1055,7 +1076,11 @@
       }
 
       .banner-tagline {
-        font-size: 1rem;
+        font-size: 1.02rem;
+      }
+
+      .banner-subtagline {
+        font-size: 0.88rem;
       }
 
       .metric-3d-card {
@@ -1177,7 +1202,6 @@
   <main class="main-wrapper">
 
     <!-- 1. Top Centered 3D Brand Showcase Box with Orbital Rings -->
-<!-- 1. Top Centered 3D Brand Showcase Box with Orbital Rings -->
     <section class="brand-banner-card tilt-card">
       <div class="logo-3d-stage">
         <div class="orbit-ring outer"></div>
@@ -1187,8 +1211,11 @@
         </div>
       </div>
       <h1 class="banner-title">SHAALIG CONSULTANTS</h1>
-      <p class="banner-tagline">&ldquo;Pharmaceutical Market Access &amp; Strategic Consulting&rdquo;</p>
-      <p class="banner-subtagline">Building market access, institutional partnerships and sustainable patient access, with particular expertise in rare diseases.</p>
+      <div class="tagline-block">
+        <p class="banner-tagline">&ldquo;Pharmaceutical Market Access &amp; Strategic Consulting&rdquo;</p>
+        <span class="tagline-divider" aria-hidden="true"></span>
+        <p class="banner-subtagline">Building market access, institutional partnerships and sustainable patient access, with particular expertise in rare diseases.</p>
+      </div>
     </section>
 
     <!-- 1.5 Live Animated 3D Impact Metrics Bar -->
